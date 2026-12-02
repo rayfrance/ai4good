@@ -1,0 +1,6 @@
+# Overleaf only finds .sty, .bst and .bib files at the project root.
+# These lines add the IHC template folder (ihc/) to the search paths.
+# The trailing separator keeps the default paths, on Linux (Overleaf) and Windows.
+$ENV{'TEXINPUTS'} = './ihc//' . $search_path_separator . ($ENV{'TEXINPUTS'} // '');
+$ENV{'BSTINPUTS'} = './ihc//' . $search_path_separator . ($ENV{'BSTINPUTS'} // '');
+$ENV{'BIBINPUTS'} = './ihc//' . $search_path_separator . ($ENV{'BIBINPUTS'} // '');

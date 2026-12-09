@@ -2,7 +2,7 @@
 
 > roteiro do [seminário · demonstração](https://lucassf.pages.dev/ai4good/artefatos/5-demonstracao): 10 min por visita, cerca de 4 de fala, 3 em que a banca usa a demo e 3 de perguntas. Entrega no slot `demo` do painel: o link do deck em PDF e o do vídeo de reserva.
 
-**deck:** [`outputs/banca_demonstracao.pdf`](../outputs/banca_demonstracao.pdf), 9 slides, gerado por `python tools/build_banca_deck.py` (HTML em `outputs/banca/deck.html`, PDF pelo Chrome em modo headless). Para mudar uma frase, edite o script e rode de novo.
+**deck:** [`outputs/banca_demonstracao.pdf`](../outputs/banca_demonstracao.pdf), 8 slides, gerado por `python tools/build_banca_deck.py` (HTML em `outputs/banca/deck.html`, PDF pelo Chrome em modo headless). Para mudar uma frase, edite o script e rode de novo.
 
 **link do deck para o painel:** https://github.com/rayfrance/ai4good/blob/feature/va2-sem3/outputs/banca_demonstracao.pdf (push de 09/12/2026, commit `dd8b8e9`; abre sem login)
 
@@ -20,11 +20,11 @@
 | 1 · capa | Luzia, “a líder técnica de carreira dentro do agente”, “da luz refletida à luz própria” | subtítulo do sem2 (capa); tese do README da Luzia |
 | 2 · problema | citação do problema + 0,63 × 0,86 | citação: `sem1.md`, rascunho da frase 1. Números: `sem3.md`, slide 1 (Balepur et al., 2026, preprint, Tabela 7) |
 | 3 · o que existe | Pear, From Junior to Senior, a Luzia | citações: `sem1.md`, frases 1, 2 e 3. “Apoio focado só no código”: pergunta científica do sem1 (ROADMAP) |
-| 4 · como funciona | centelha → conversão → luz própria → dossiê | README da Luzia v0.5.1 e descrições dos comandos `/luzia:*` |
-| 6 · custo | triagem na v0.5.1: 150,7 s (Luzia 9,7 s + modelo 141,0 s) e 57,5 MiB × ~13 s e ~300 MiB estimados | medição de 07/12/2026, seção abaixo; estimativa do `flx.md` |
-| 7 · resultado | o teste de 25/11 não rodou; a falha do sem2 e o que mudou na v0.5.1 | decisão da autora em 07/12 (“Não rodou”); plano em `sem3.md` e `sem3-kit.md`; falha: `sem2.md`, frase 3; card “na v0.5.1”: resultado do piloto técnico de 07/12 (`exp.md` § 5, `tools/piloto_exp.py`), resumido pela IA |
-| 8 · visão de futuro | mão dupla: colaborador e gestor | texto da autora de 07/12/2026 |
-| 9 · sua vez | tarefa para a banca fazer sozinha | sugestão da IA, **testada em 07/12** na v0.5.1 numa cópia do perfil da banca (seção abaixo). `/luzia:acender` só aceita prismas da trajetória; os exemplos são os prismas atuais. Card “por que no meu notebook”: ideia da autora em 07/12 (a Luzia é plugin do Claude Code, não app instalável), redação da IA |
+| 4 · como funciona | centelha acesa pelo agente → converter → acesa por você → luz própria do prisma; legenda de centelha, lúmen e prisma | README da Luzia v0.6.0 e descrições dos comandos `/luzia:*` |
+| 6 · custo | 0,5 s e 33 MiB por comando na v0.6.0 × ~13 s e ~300 MiB estimados antes; "teste com pessoas: ainda não rodou" | medição de 09/12/2026, 3 repetições da tarefa da banca numa cópia do perfil |
+| fora do deck · resultado | o teste com pessoas não rodou; o piloto de ablação e a falha do DDD ficam em `banca-apoio.md`, para as perguntas | decisão da autora em 09/12 |
+| 7 · visão de futuro | mão dupla: colaborador e gestor | texto da autora de 07/12/2026 |
+| 8 · sua vez | tarefa para a banca fazer sozinha | sugestão da IA, **testada em 07/12** na v0.5.1 numa cópia do perfil da banca (seção abaixo). `/luzia:acender` só aceita prismas da trajetória; os exemplos são os prismas atuais. Card “por que no meu notebook”: ideia da autora em 07/12 (a Luzia é plugin do Claude Code, não app instalável), redação da IA |
 
 ## custo medido na v0.5.1 · 07/12/2026
 
@@ -44,7 +44,7 @@
 
 ## a fala, sem IA (cerca de 4 min)
 
-> Roteiro montado só com frases suas, na ordem do deck novo (9 slides). Onde está [sua fala], a frase é sua de escrever.
+> Roteiro montado só com frases suas, na ordem do deck novo (8 slides). Onde está [sua fala], a frase é sua de escrever.
 
 - **slide 1 · Capa**
   - [sua fala: apresentação, 1 frase]
@@ -64,13 +64,13 @@
   - [sua fala: dados e cuidado com as pessoas]
 - **slide 6 · Custo**
   - [sua fala]
-- **slide 7 · Resultado**
+- **fora do deck · Resultado (se perguntarem)**
   - "Com o histórico entre IAs, a Luzia sugeriu DDD 1/5 só porque a minha nota do capítulo 1 estava parada no vault do obsidian que eu pedi para entrar na triagem." <!-- sem2.md:40 -->
   - "O certo seria partir da minha autoavaliação, e quem sofre sou eu, com um mapa e um plano de estudo errados." <!-- sem2.md:40 -->
   - "se o plano de carreira não fizer diferença, eu mudo a ideia." <!-- sem1.md:54 -->
-- **slide 8 · Visão**
+- **slide 7 · Visão**
   - "Ter visibilidade desse processo de aprendizagem também é um diferencial." <!-- cmp.md:216 -->
-- **slide 9 · Sua vez**
+- **slide 8 · Sua vez**
   - "Eu, desenvolvedora Júnior 3 que quer chegar a Plena em 12 meses, rodo a Luzia no Claude Code com meus commits, notas, sessões com IA, currículo e GitHub, e ela me devolve centelhas […] e um mapa de níveis que me dizem o que praticar a seguir e atingir a meta traçada." <!-- sem2.md:38 -->
 
 ## a demo que a banca faz sozinha

@@ -1,0 +1,5 @@
+pré-registro do E2 · gravado antes da 1ª triagem do piloto
+2026-12-07T20:04:16-0300
+3b6810521a60d3e8a555d616eaa2015f4172ae51cdb69ff288266eb3b7252105 *va2/exp.md
+b00d6e6e6dfc6290e2e7d02bef7d6a84f0fa2e2a94b7451857980c63e0085a5a *tools/piloto_exp.py
+emenda 2026-12-07T20:06:39-0300, antes de qualquer resposta do modelo: o currículo configurado não existe mais na máquina; nas cópias A e D o currículo passa a ser o texto do currículo da autora adaptado para vaga Pleno (HTML convertido, 3.734 caracteres). C segue sem currículo.

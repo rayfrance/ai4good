@@ -1,342 +1,306 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% How to use writeLaTeX: 
-%
-% You edit the source code here on the left, and the preview on the
-% right shows you the result within a few seconds.
-%
-% Bookmark this page and share the URL with your co-authors. They can
-% edit at the same time!
-%
-% You can upload figures, bibliographies, custom classes and
-% styles using the files menu.
-%
+% Artigo para o IHC (modelo SBC acessível, uma coluna).
+% Redação assistida por IA (Claude Code, 09/12/2026) a partir das folhas va2/*.md;
+% a origem de cada parágrafo está em va2/artigo.md. Versão anonimizada para revisão duplo-cega.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[12pt]{article}
 
 \usepackage{sbc-template}
-
 \usepackage{graphicx,url}
-
-\usepackage[brazilian]{babel}   
-\usepackage[T1]{fontenc} % Codificação para fontes com suporte a caracteres acentuados
-\usepackage[utf8]{inputenc} % Codificação UTF-8 (necessário apenas para pdflatex)
-\usepackage{multicol}
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{multirow}
-\usepackage{graphicx,url}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
 \usepackage{textcomp}
-\usepackage{url}
-\usepackage{enumerate}
-\usepackage{multirow}
-\usepackage{soul}
-\usepackage{verbatim}
 \usepackage[table,xcdraw]{xcolor}
-\usepackage[shortlabels]{enumitem}
-\usepackage{scalefnt} % pacote para diminuir fonte das tabelas
-\usepackage{comment} % pacote de comentarios
-\usepackage{lscape}
+\usepackage{tabularx}
 \usepackage{fancyhdr}
 \usepackage{IHC}
-\usepackage[super]{nth}
-\usepackage{pdfcomment} %By IHC 2026: package to insert description in images | pacote para inserir descrição nas imagens
+\usepackage{pdfcomment}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
 
-%previne hifenização
 \tolerance=1
 \emergencystretch=\maxdimen
 \hyphenpenalty=10000
 \hbadness=10000
-
 \sloppy
 
 \input{IHC_info}
 
-\title{Instructions for Authors of SBC Conferences 
-Papers and Abstracts} %deve ser no mesmo idioma do texto
+% Repositório e versão do código: omitidos na submissão duplo-cega.
+\newcommand{\repo}{[repositório omitido para revisão]}
 
-\author{Nome Sobrenome\inst{1}, Nome Sobrenome\inst{2}, Nome Sobrenome\inst{1}, Nome Sobrenome\inst{3} }
+\title{Da luz refletida à luz própria: apoio à compreensão e à carreira de quem programa com agentes de código}
 
-\address{Instituto de Informática -- Universidade Federal Imaginária
-  (UFI)\\
-  Caixa Postal 99.999 -- 99.999-999 -- Cidade  -- DF -- Brasil
-\nextinstitute
-  Department of Computing Computação -- University of Somewhere\\
-  Durham, U.K.
-\nextinstitute
-  Departamento de Sistemas e Computação\\
-  Universidade Regional de Algum Lugar (UFAL) -- Blumenau, SC -- Brasil
-  \email{\{author,author\}@inf.ufi.br, sobrenome@somewhere.ac.uk,
-  nome@inf.ufal.br}
-}
+\author{Autoria omitida para revisão}
+\address{Afiliação omitida para revisão}
 
-\begin{document} 
-
-%%  ATENÇÃO: AS INFORMAÇÕES DESTACADAS EM AZUL SÃO APENAS PARA INFORMAR OS AJUSTES NO TEMPLATE DA SBC E ACRESCENTAR INSTRUÇÕES DE ACESSIBILIDADE. O SEU TEXTO NÃO DEVE ESTAR NA COR AZUL.
+\begin{document}
 
 \maketitle
-
 \thispagestyle{plain}
 
-%CAMPO OBRIGATÓRIO NESTE FORMATO.
-\begin{abstract}\textcolor{blue}{
-\textbf{Introduction}: A good abstract, in addition to succinctly informing the content of a scientific article, serves to attract attention to the work. However, in recent years, many articles submitted to IHC do not present any type of standardization of abstracts, which also hinders the review process.
-\textbf{Objective:} In camera-ready version, we will adopt a  STRUCTURED ABSTRACT as a way to organize the works.
-\textbf{Methodology or Steps}: The organization of this structured abstract follows an adaptation of ABNT 6028:2021, which deals with standards for the presentation of abstracts.
-\textbf{Results:} Thus, it is expected that there will be an improvement in the presentation of abstracts. ATTENTION: In short papers, it should be changed to "Expected Results", since they mostly present research intentions and/or partial results. \textbf{The abstract should contain a maximum of 10 lines and must include the topics described here. It should not be in blue. Here it is only highlighted}.}
+\begin{abstract}
+\textbf{Introduction:} Developers increasingly delegate tasks to coding agents that edit the project on their behalf; a recent preprint reports lower understanding of one's own code with an editing agent than with a snippet chatbot (0.63 vs.\ 0.86 correct on code-purpose questions).
+\textbf{Objective:} We present Luzia, a plugin that turns concepts the agent used in the person's work into short practice tied to a declared career goal, and we report how its triage depends on each data source.
+\textbf{Methodology:} Luzia runs inside Claude Code, using the session's own model and keeping data on the person's machine. We designed a controlled study with people (not run) and ran a technical pilot with nine triages that removed the résumé or the AI-session history, with hypotheses fixed by hash before running.
+\textbf{Results:} Removing the résumé changed none of the nine levels compared; removing the session history lowered levels by 0.43 points (95\% CI 0.19--0.67), below the pre-set 0.5 threshold. The pilot also revealed that the triage silently ran without a résumé and without self-assessment. \textbf{Conclusion:} Luzia is light to run and its triage resisted the removal of the résumé, but it must warn when a source is missing and ask for self-assessment; whether it improves understanding remains untested.
 \end{abstract}
 
-\keywords{Word 1, Word 2, Word 3, Word 4, Word 5.}
-     
+\keywords{coding agents, developer learning, career development, AI-assisted programming, human-AI interaction.}
 
-%ATENÇÃO PESSOAS AUTORAS
-\begin{resumo} \textcolor{blue}{
-  \textbf{Introdução:} Um bom resumo, além de informar sucintamente o conteúdo de um artigo científico, serve para atrair a atenção para o trabalho. Contudo, nos últimos anos, muitos artigos submetidos ao IHC, não apresentam nenhum tipo de padronização dos resumos, o que, também dificulta o processo de revisão. 
-  \textbf{Objetivo:} Na versão final, adotaremos o RESUMO ESTRUTURADO, como forma de organizar os trabalhos. 
-  \textbf{Metodologia ou Etapas}: A organização deste resumo estruturado segue uma adaptação da ABNT 6028:2021, que versa sobre normas para apresentação de resumos.
-  \textbf{Resultados:} Assim espera-se que haja uma melhora na apresentação dos resumos. ATENÇÃO: Em trabalhos curtos, deve-se trocar para ``Resultados Esperados'', uma vez que eles apresentam na maioria das vezes, intenções de pesquisa e/ou resultados parciais. \textbf{O resumo deve conter no máximo 10 linhas e, obrigatoriamente, os tópicos aqui descritos. Não deve estar na cor azul. Aqui é apenas um destaque}.}
+\begin{resumo}
+\textbf{Introdução:} Quem programa delega cada vez mais tarefas a agentes de código que editam o projeto; um preprint recente relata menor compreensão do próprio código com um agente que edita do que com um chatbot de trechos (0,63 contra 0,86 de acerto sobre o propósito do código).
+\textbf{Objetivo:} Apresentamos a Luzia, um plugin que transforma conceitos usados pelo agente no trabalho da pessoa em práticas curtas ligadas a uma meta de carreira declarada, e relatamos como a sua triagem depende de cada fonte de dados.
+\textbf{Metodologia:} A Luzia roda dentro do Claude Code, com o modelo da própria sessão e os dados na máquina da pessoa. Desenhamos um estudo controlado com pessoas (não executado) e rodamos um piloto técnico com nove triagens que retiraram o currículo ou o histórico de sessões com IA, com hipóteses fixadas por hash antes da execução.
+\textbf{Resultados:} Retirar o currículo não mudou nenhum dos nove níveis comparados; retirar o histórico baixou os níveis em 0,43 ponto (IC 95\% 0,19--0,67), abaixo do limiar de 0,5 fixado antes. O piloto revelou ainda que a triagem rodava sem currículo e sem autoavaliação, sem aviso. \textbf{Conclusão:} A Luzia é leve de rodar e a sua triagem resistiu à retirada do currículo, mas precisa avisar quando uma fonte some e pedir a autoavaliação; se ela melhora a compreensão continua não testado.
 \end{resumo}
 
-\palavraschave{Palavra 1, Palavra 2, Palavra 3, Palavra 4, Palavra 5.}
+\palavraschave{agentes de código, aprendizagem de desenvolvedores, desenvolvimento de carreira, programação assistida por IA, interação humano-IA.}
 
-\section{General Information}
+%======================================================================
+\section{Introdução}
+%======================================================================
 
-All full papers and posters (short papers) submitted to some SBC conference,
-including any supporting documents, should be written in English or in
-Portuguese. The format paper should be A4 with single column, 3.5 cm for upper
-margin, 2.5 cm for bottom margin and 3.0 cm for lateral margins, without
-headers or footers. The main font must be Times, 12 point nominal size, with 6
-points of space before each paragraph. Page numbers must be suppressed.
+Quem programa com agentes de código entrega cada vez mais o que não domina. Ferramentas como Claude Code, Codex e Cursor leem o repositório, editam arquivos e executam comandos a partir de um pedido em linguagem natural, e a pessoa passa a orquestrar o trabalho em vez de executá-lo. Num experimento com 54 estudantes de computação, quem usou um agente que edita o código acertou 0,63 das perguntas sobre o propósito de um trecho do próprio código, contra 0,86 de quem usou um chatbot que só fornece trechos, com o mesmo modelo nas duas condições ($p = 0{,}004$)~\cite{balepur2026impaired}. O resultado é de um preprint e de uma única sessão, e não demonstra perda duradoura de habilidade; ainda assim, indica o tamanho do problema para profissionais que trabalham o dia inteiro com um agente. Feng et al.~\cite{feng2026junior} mostram, com juniores e seniores, como a delegação ao agente muda a forma de aprender no trabalho e o papel de quem orienta esse crescimento.
 
-Full papers must respect the page limits defined by the conference.
-Conferences that publish just abstracts ask for \textbf{one}-page texts.
+As ferramentas de aprendizagem que hoje acompanham o agente olham para o código. O pear~\cite{pear} observa mudanças no repositório e ensina nas pausas; o Socratiskill~\cite{socratiskill} propõe perguntas e exercícios graduados e agenda revisões; o Decodie~\cite{decodie} registra decisões, razões e alternativas ligadas ao código; o Vibe Check~\cite{vibecheck} gera perguntas curtas sobre inserções de código e revisão espaçada. Nas fontes que consultamos, nenhuma delas demonstra empiricamente que a pessoa passa a explicar e defender o que entregou, nem liga essa prática à trajetória profissional que ela declara. Do outro lado, plataformas de desenvolvimento profissional com IA, como CodeSignal Cosmo~\cite{cosmo}, BetterUp Grow~\cite{grow} e Valence Nadia~\cite{nadia}, trabalham trajetórias e metas, mas em ambiente próprio, fora do repositório em que a pessoa trabalha com o agente. Os estudos sobre agentes, por sua vez, descrevem como a delegação muda o fluxo de trabalho e a percepção de aprendizagem~\cite{feng2026junior,chen2026codewithme,huang2026control}, mas não propõem nem avaliam um apoio contínuo ao desenvolvimento da pessoa.
 
-\section{First Page} \label{sec:firstpage}
+Propomos a Luzia, uma ``líder técnica de carreira'' que vive dentro do agente. A ideia óbvia, deixada de lado aqui, seria mais um apoio focado no código: explicar o que o agente fez. A Luzia parte de outro ponto: o que o agente fez no trabalho da pessoa vira uma \emph{centelha}, um conceito que ela ainda não domina (\emph{luz refletida}), e a pessoa converte a centelha em \emph{luz própria} ao explicá-la, decidir e defendê-la numa conversa curta, no tempo de espera de uma tarefa longa. Cada conversão é avaliada por uma rubrica, confirmada pela pessoa e somada à habilidade correspondente (o \emph{prisma}) da meta que ela declarou, gerando um dossiê de evidências para o líder ou o plano de desenvolvimento.
 
-The first page must display the paper title, the name and address of the
-authors, the abstract in English and ``resumo'' in Portuguese (``resumos'' are
-required only for papers written in Portuguese). The title must be centered
-over the whole page, in 16 point boldface font and with 12 points of space
-before itself. Author names must be centered in 12 point font, bold, all of
-them disposed in the same line, separated by commas and with 12 points of
-space after the title. Addresses must be centered in 12 point font, also with
-12 points of space after the authors' names. E-mail addresses should be
-written using font Courier New, 10 point nominal size, with 6 points of space
-before and 6 points of space after.
+As contribuições deste trabalho são duas:
+\begin{enumerate}
+  \item o desenho e a implementação aberta da Luzia como plugin do Claude Code, que usa o modelo da própria sessão e mantém os dados na máquina da pessoa, sustentada pela medição de tempo e memória de cada passo (Seções~\ref{sec:metodo} e~\ref{sec:custo});
+  \item um piloto técnico (E2), com hipóteses fixadas antes da execução, que mede quanto a triagem de carreira depende de cada fonte de dados e expõe duas falhas silenciosas (Seções~\ref{sec:desenho} e~\ref{sec:resultados}). O estudo com pessoas que testaria a compreensão (E1) está desenhado, mas não foi executado, e não é contado como contribuição.
+\end{enumerate}
 
-The abstract and ``resumo'' (if is the case) must be in 12 point Times font,
-indented 0.8cm on both sides. The word \textbf{Abstract} and \textbf{Resumo},
-should be written in boldface and must precede the text.
+%======================================================================
+\section{Trabalhos relacionados}\label{sec:relacionados}
+%======================================================================
 
-\section{CD-ROMs and Printed Proceedings}
+Agrupamos os trabalhos em três abordagens: estudos sobre como profissionais e estudantes usam agentes de código, interfaces que ajudam a supervisionar o agente, e ferramentas de aprendizagem que acompanham o fluxo de trabalho.
 
-In some conferences, the papers are published on CD-ROM while only the
-abstract is published in the printed Proceedings. In this case, authors are
-invited to prepare two final versions of the paper. One, complete, to be
-published on the CD and the other, containing only the first page, with
-abstract and ``resumo'' (for papers in Portuguese).
+\subsection{Como se programa com agentes}
 
-\section{Sections and Paragraphs}
+Feng et al.~\cite{feng2026junior} acompanharam vinte profissionais em três fases: juniores depuraram um repositório React com os modos de agente e de pergunta do Cursor, e seniores analisaram os artefatos produzidos. O estudo relaciona delegação, compreensão percebida, mentoria e crescimento profissional, e propõe revisões de prompts e código como prática de mentoria; não implementa nem avalia um mentor, e a compreensão é percebida, não testada. Chen et al.~\cite{chen2026codewithme} compararam, com vinte estudantes, o GitHub Copilot e o OpenHands, um agente que edita arquivos e executa comandos; mostram como a automação muda esforço e fluxo, com compreensão autorrelatada e sessões curtas. Balepur et al.~\cite{balepur2026impaired}, num preprint, mediram a compreensão por perguntas sobre o próprio código e encontraram menor acerto com o agente que propõe \emph{diffs} do que com um chatbot de trechos, numa única sessão. Huang et al.~\cite{huang2026control}, também em preprint, observaram treze profissionais e analisaram 99 respostas qualitativas, descrevendo como eles planejam, delimitam e verificam o trabalho do agente. Appelt e Glauben~\cite{appelt2026agents} compararam os modos de pergunta e de agente do Copilot com 24 desenvolvedores; do trabalho só o resumo e os metadados estavam abertos.
 
-Section titles must be in boldface, 13pt, flush left. There should be an extra
-12 pt of space before each title. Section numbering is optional. The first
-paragraph of each section should not be indented, while the first lines of
-subsequent paragraphs should be indented by 1.27 cm.
+Três estudos completam o quadro, com populações ou tarefas mais distantes do nosso caso: programadores que usam leitores de tela em duas semanas de uso cotidiano~\cite{chen2026screenreaders}; a relação entre conhecimento prévio, escrita e desempenho de cem estudantes que criam aplicações por \emph{prompts} numa plataforma que esconde o código~\cite{thorgeirsson2026vibe}; e a prototipagem com IA generativa em diferentes níveis de habilidade técnica~\cite{kobiella2026throwaway}. Nenhum desses trabalhos mede aquisição de habilidade ao longo do tempo nem propõe um apoio ao desenvolvimento da pessoa; a Luzia avança aí ao propor e implementar esse apoio. Em contrapartida, esses estudos têm o que a Luzia ainda não tem: participantes, comparação entre condições e, no caso de Balepur et al., uma medida objetiva de compreensão.
 
-\subsection{Subsections}
+\subsection{Supervisionar o agente}
 
-The subsection titles must be in boldface, 12pt, flush left. 
+O Vibe-GUIDE~\cite{chou2026vibeguide} liga, dentro da IDE, um grafo das funcionalidades do projeto à atividade do agente; com dezesseis participantes, não mostrou vantagem clara no escore principal de compreensão, e o grafo não persiste entre sessões. O ZORO~\cite{ma2026zoro} associa regras ao plano do agente e exige evidências durante a execução; o estudo, com doze usuários experientes, avalia percepções e não ganho de compreensão. As duas interfaces apoiam o controle durante a sessão, não o desenvolvimento da pessoa entre sessões, que é onde a Luzia atua. A concessão: ambas mostram a atividade do agente no próprio projeto, enquanto a Luzia não exibe relações entre os componentes do software (eixo~8 da Tabela~\ref{tab:matriz} só como proposta).
 
-\section{Figures and Captions}\label{sec:figs}
+\subsection{Aprender no fluxo de trabalho}
 
+As ferramentas mais próximas da Luzia são distribuídas como software, sem avaliação publicada. O pear~\cite{pear} observa as mudanças e ensina nas pausas, com progresso entre sessões; o Socratiskill~\cite{socratiskill} combina níveis de autoria humana, perguntas graduadas, revisão espaçada e um relatório de autonomia, com calibração inicial por autoavaliação; o Decodie~\cite{decodie} registra razões e alternativas ancoradas no código; o Vibe Check~\cite{vibecheck} cobre disparo por inserção de código, perguntas curtas, revisão espaçada e devolutiva visual. A Tabela~\ref{tab:matriz} compara esses trabalhos em oito eixos. Ela distingue recurso documentado (D), uso observado num estudo (U) e escopo da proposta (P), e não deve ser lida como ranking: ``?'' significa que não encontramos evidência, não que a função não exista.
 
-Figure and table captions should be centered if less than one line
-(Figure~\ref{fig:exampleFig1}), otherwise justified and indented by 0.8cm on
-both margins, as shown in Figure~\ref{fig:exampleFig2}. The caption font must
-be Helvetica, 10 point, boldface, with 6 points of space before and after each
-caption.
-
-\begin{figure}[ht]
+\begin{table}[ht]
+\caption{Comparação em oito eixos. D~recurso documentado, U~observado em estudo, P~escopo da proposta, sem eficácia demonstrada; ``não''~não faz; ?~sem evidência encontrada. Eixos: 1~apoio disparado pelo trabalho; 3~resposta ativa usada no apoio seguinte; 4~ajuda ajustada por respostas; 5~revisão espaçada; 6~continuidade entre sessões; 7~razões ligadas ao código; 8~relações funcionais visíveis; 9~compreensão avaliada por respostas corrigidas.}
+\label{tab:matriz}
 \centering
-% By IHC 2026: \pdftooltip used to make the image description readable by screen readers. Used with the \usepackage{pdfcomment} package
-%\pdftooltip usado para definir a descrição da imagem a ser lida por leitores de tela. Usado com o pacote \usepackage{pdfcomment} 
- \pdftooltip{\includegraphics[width=.5\textwidth]{Figuras/fig1.jpg}}
- %By IHC 2026: image description between {} / descrição da imagem entre {}
-{The image is a black-and-white cartoon showing a living room where a woman sits on a sofa reading a magazine, while a child stands watching her. The woman responds to the child by saying, "No, you weren't downloaded. You were born." The scene is humorous, contrasting the technological concept of "downloading" with the natural process of birth, suggesting that the child, immersed in the digital world, confuses the two.}
-\caption{A typical figure.}
-\label{fig:exampleFig1}
-\end{figure}
-
-
-
-\begin{figure}[ht]
-\centering
- \pdftooltip{\includegraphics[width=.3\textwidth]{Figuras/fig2.jpg}}
-{The image shows six types of synovial joints in the human body, each illustrated with a schematic drawing. They are: plane joint, which allows gliding movements; pivot joint, which allows rotation around an axis; hinge joint, similar to a door, allowing flexion and extension; saddle joint, which allows movement in two directions; ellipsoid joint, with mobility in several axes; and ball-and-socket joint, which offers wide freedom of movement in several directions.}
-\caption{This figure is an example of a figure caption taking more than one
-  line and justified considering margins mentioned in Section~\ref{sec:figs}.}
-\label{fig:exampleFig2}
-\end{figure}
-
-
-
-\section{Tables}
-
-In tables, try to avoid the use of colored or shaded backgrounds, and avoid
-thick, doubled, or unnecessary framing lines. When reporting empirical data,
-do not use more decimal digits than warranted by their precision and
-reproducibility. \textcolor{blue}{Table caption must be placed before the table (see Table 1)}
-and the font used must also be Helvetica, 10 point, boldface, with 6 points of
-space before and after each caption. \textcolor{blue}{Note: Table has no side borders.}
-
-\begin{table}
-  \caption{Frequency of Special Characters.}
-  \centering
-  \label{tab:freq}
-  \begin{tabular}{c|c|l}
-    \hline
-    Non-English or Math&Frequency&Comments\\
-    \hline
-    \O & 1 in 1,000& For Swedish names\\
-    \hline
-    $\pi$ & 1 in 5& Common in math\\
-    \hline
-    \$ & 4 in 5 & Used in business\\
-    \hline
-    $\Psi^2_1$ & 1 in 40,000& Unexplained usage\\
-    \hline
+\small
+\begin{tabular}{lcccccccc}
+\hline
+Trabalho & 1 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+\hline
+pear~\cite{pear} & D & ? & ? & ? & D & ? & ? & ? \\
+Socratiskill~\cite{socratiskill} & D & D & D & D & D & ? & ? & ? \\
+Decodie~\cite{decodie} & D & ? & ? & ? & D & D & ? & ? \\
+Vibe Check~\cite{vibecheck} & D & D & D & D & D & ? & ? & ? \\
+Feng et al.~\cite{feng2026junior} & ? & ? & ? & ? & ? & ? & ? & não \\
+Chen et al.~\cite{chen2026codewithme} & ? & ? & ? & ? & ? & ? & ? & não \\
+Vibe-GUIDE~\cite{chou2026vibeguide} & U & ? & ? & ? & não & não & U & U \\
+Proposta (escopo) & P & ? & ? & P & P & P & P & não \\
+\hline
 \end{tabular}
 \end{table}
-\subsection{Creating accessible tables}
 
-\textcolor{blue}{This content was prepared especially for authors submitting papers to the IHC 2026 event. More details are available at: \url{https://ihc.sbc.org.br/2026/en/resources/}.}
+A comparação mostra duas coisas. Primeiro, a combinação ``prática curta ligada ao código'' já está documentada, sobretudo no Socratiskill e no Vibe Check; a proposta não se distingue por ela, e nessas ferramentas o uso da resposta no apoio seguinte e o ajuste da ajuda por respostas estão documentados, enquanto na proposta seguem em aberto (eixos~3 e~4). Segundo, nenhum dos trabalhos liga a prática a uma meta de carreira declarada pela pessoa: é nesse ponto que a Luzia avança. A concessão é o eixo~9: o Vibe-GUIDE e o estudo de Balepur et al.~\cite{balepur2026impaired} já avaliaram a compreensão com respostas corrigidas, e este trabalho ainda não.
 
-\begin{itemize}
-    \item \textbf{Clearly label clear column and row headers:} Make sure each column and row has clear, descriptive headers. This helps users understand what each piece of data represents. Mark these headers correctly in the table properties if you use software that allows this (such as HTML, Word, or LaTeX);
-    \item \textbf{Keep a simple structure:} Avoid overly complicated tables, such as nested tables, tables with multiple layers of headers, or many rows and columns. Consider splitting complex data into multiple smaller tables if necessary;
-    \item \textbf{Avoid leaving empty cells:} Empty cells can confuse when reading the document. If a cell is intentionally empty, consider adding explanatory text, such as "N/A" (not applicable) or "0", as appropriate;
-    \item \textbf{Use adequate color contrast:} Ensure that the text and table backgrounds have enough contrast to be easily readable by everyone, including people with low vision or difficulty distinguishing some colors;
-    \item \textbf{Provide a description or summary:} Include a brief summary or description of the table, highlighting key findings, trends, or important points. This provides context that helps screen reader users understand what to look for in the table;
-    \item \textbf{Properly label units of measurement:} If your data includes units of measurement, make sure they are clearly stated and consistent throughout the table.
-\end{itemize}
+%======================================================================
+\section{A Luzia}\label{sec:metodo}
+%======================================================================
 
-\begin{comment}
-    Em português
-    \subsection{Criando tabelas acessíveis}
-    
-    Este conteúdo foi preparado especialmente para autores que submeterão artigos para o evento IHC 2026. Mais detalhes estão disponíveis em: \url{https://ihc.sbc.org.br/2026/index.php/recursos/}.
-    
-    \begin{itemize}
-    \item \textbf{Identifique claramente os cabeçalhos de colunas e linhas:} Certifique-se de que cada coluna e linha tenha cabeçalhos claros e descritivos. Isso ajuda os usuários a entender o que cada dado representa. Marque esses cabeçalhos corretamente nas propriedades da tabela se você usar um software que permita isso (como HTML, Word ou LaTeX);
-    \item \textbf{Mantenha uma estrutura simples:} Evite tabelas muito complexas, como tabelas aninhadas, tabelas com várias camadas de cabeçalhos ou muitas linhas e colunas. Considere dividir dados complexos em várias tabelas menores, se necessário;
-    \item \textbf{Evite deixar células vazias:} Células vazias podem confundir a leitura do documento. Se uma célula estiver intencionalmente vazia, considere adicionar um texto explicativo, como "N/A" (Não Aplicável) ou "0", conforme apropriado;
-    \item \textbf{Use contraste de cores adequado:} Certifique-se de que o texto e o fundo da tabela tenham contraste suficiente para serem facilmente legíveis por todos, incluindo pessoas com baixa visão ou dificuldade em distinguir algumas cores;
-    \item \textbf{Forneça uma descrição ou resumo:} Inclua um breve resumo ou descrição da tabela, destacando as principais descobertas, tendências ou pontos importantes. Isso fornece contexto que ajuda os usuários de leitores de tela a entender o que procurar na tabela;
-    \item \textbf{Rotule corretamente as unidades de medida:} Se os seus dados incluírem unidades de medida, certifique-se de que elas estejam claramente indicadas e sejam consistentes em toda a tabela.
-    \end{itemize}
-\end{comment}
+\subsection{Visão geral}
 
+A Luzia é um plugin do Claude Code, com comandos \texttt{/luzia:*}, \emph{hooks} que observam a sessão e um painel local. A versão descrita aqui é a v0.5.1 (\repo). Ela organiza o desenvolvimento da pessoa em quatro passos: (1)~uma \emph{centelha} aparece a partir de um conceito usado no trabalho com o agente; (2)~na \emph{conversão}, a pessoa explica, decide e defende esse conceito numa conversa curta; (3)~a \emph{luz própria} acumulada mostra quanto de cada habilidade da meta a pessoa já domina; (4)~o \emph{dossiê} reúne as evidências do que é dela, para levar ao líder ou ao plano de desenvolvimento.
 
-\section{Images}
+\subsection{O fluxo e quem faz cada passo}
 
-All images and illustrations should be in black-and-white, or gray tones,
-excepting for the papers that will be electronically available (on CD-ROMs,
-internet, etc.). The image resolution on paper should be about 600 dpi for
-black-and-white images, and 150-300 dpi for grayscale images.  Do not include
-images with excessive resolution, as they may take hours to print, without any
-visible difference in the result. 
+A Figura~\ref{fig:fluxo} mostra os treze passos do fluxo, marcados por quem os executa: a pessoa, uma regra do código da Luzia, sem modelo, ou o modelo de linguagem. Nos passos do fluxo principal, três usam o modelo: a triagem, que lê as fontes autorizadas e devolve onde a pessoa está, aonde quer chegar, de seis a dez habilidades com nível sugerido e um plano em três trechos; o \emph{acender}, que cria três centelhas novas para um prisma; e a condução da conversão, que faz uma pergunta por vez e atribui uma nota de 0 a 4 por rubrica. A conversão só vira luz própria depois do ``sim'' da pessoa. Comandos opcionais fora desse fluxo, como as análises do painel e os pedidos de mudança da trajetória, também chamam o modelo.
 
-\subsection{Figure Description}
+\begin{figure}[ht]
+\centering
+\pdftooltip{%
+\begin{tikzpicture}[
+  font=\footnotesize, node distance=4mm and 5mm,
+  pessoa/.style={draw=orange!70!black, fill=orange!15, rounded corners, align=center, minimum height=8mm, text width=27mm},
+  regra/.style={draw=green!45!black, fill=green!10, rounded corners, align=center, minimum height=8mm, text width=27mm},
+  ia/.style={draw=violet!70!black, fill=violet!12, rounded corners, align=center, minimum height=8mm, text width=27mm, thick},
+  seta/.style={-{Stealth[length=2mm]}}]
+\node[pessoa] (p1) {1 pessoa: \texttt{/luzia:}\\\texttt{triagem}: nível, meta, prazo};
+\node[regra, right=of p1] (r2) {2--3 regra: lê fontes autorizadas e monta o pedido};
+\node[ia, right=of r2] (m4) {4 IA: triagem\\habilidades e plano};
+\node[regra, right=of m4] (r5) {5 regra: valida e grava no banco local};
+\node[regra, below=of p1] (h6) {6 regra: \emph{hooks} reconhecem conceitos na sessão};
+\node[pessoa, right=of h6] (p7) {7 pessoa: \texttt{/luzia:}\\\texttt{acender} um prisma};
+\node[ia, right=of p7] (m8) {8 IA: três centelhas novas};
+\node[pessoa, right=of m8] (p9) {9 pessoa: explica com as próprias palavras};
+\node[ia, below=of p9] (m10) {10 IA: conduz e avalia (nota 0--4)};
+\node[regra, left=of m10] (r11) {11 regra + pessoa: registra; o ``sim'' vira luz própria};
+\node[regra, left=of r11] (r12) {12 regra: painel local};
+\node[regra, left=of r12] (r13) {13 regra: dossiê};
+\draw[seta] (p1)--(r2); \draw[seta] (r2)--(m4); \draw[seta] (m4)--(r5);
+\draw[seta] (h6)--(p7); \draw[seta] (p7)--(m8); \draw[seta] (m8)--(p9);
+\draw[seta] (p9)--(m10); \draw[seta] (m10)--(r11); \draw[seta] (r11)--(r12); \draw[seta] (r12)--(r13);
+\end{tikzpicture}}%
+{Fluxograma com treze passos em três linhas. Primeira linha: a pessoa inicia a triagem; uma regra lê as fontes e monta o pedido; o modelo faz a triagem; uma regra valida e grava. Segunda linha: hooks reconhecem conceitos na sessão; a pessoa pede centelhas de um prisma; o modelo cria três centelhas; a pessoa explica com as próprias palavras. Terceira linha: o modelo conduz e avalia; uma regra registra com o sim da pessoa; uma regra mostra o painel; uma regra gera o dossiê. Passos da pessoa em laranja, de regra em verde e do modelo em roxo.}
+\caption{O fluxo da Luzia v0.5.1. Laranja: pessoa; verde: regra do código, sem modelo; roxo, borda grossa: modelo de linguagem da sessão.}
+\label{fig:fluxo}
+\end{figure}
 
-\textcolor{blue}{This content was prepared especially for authors submitting papers to the IHC 2026 event. More details are available at: \url{https://ihc.sbc.org.br/2026/en/resources/}.}
+\subsection{Componentes}
 
- \textcolor{blue}{The goal of image descriptions for screen reader users is to provide a similar experience to users who can view the images. By following these tips, you can create more useful and accessible descriptions.}
+A Tabela~\ref{tab:pecas} resume onde roda e quanto custa cada componente; as subseções a seguir descrevem cada um no molde entrada $\to$ processamento $\to$ saída.
 
-\begin{itemize}
-    \item \textbf{Be clear and concise:} Use simple and objective language. Describe the image clearly and directly, without using long or complicated sentences;
-    \item \textbf{Be descriptive:} Include important details contributing to understanding the image. This can include colors, shapes, facial expressions, actions, and context. Try to convey the same information that a person viewing the image would receive;
-    \item \textbf{Orient the position of the elements:} It is recommended to describe the elements from top to bottom, left to right unless the photograph's focus is elsewhere. Remember that the point of view must always be that of the person observing the photo to indicate the positioning (left, right);
-    \item \textbf{Focus on the essential:} Identify the image's most important element and start there. It is not necessary to describe every detail but rather the most significant aspects related to the text's content or the image's purpose;
-    \item \textbf{Avoid saying "image of" or "photo of":} Go straight to the description. Screen readers usually already announce that it is an image, so this information is redundant;
-    \item \textbf{Be sensitive to context:} The description must be in harmony with the content of the surrounding text. For example, if an image has a specific purpose in an article or post, the description should reflect that purpose;
-    \item \textbf{Avoid subjective interpretations:} Describe what you see, not what you think or feel about the image. Avoid using language that could be interpreted differently by different people;
-    \item \textbf{Don't ignore text embedded in images:} If text is inside an image, transcribe that text in the description. This is especially important for buttons, banners, and informational graphics;
-    \item \textbf{Test accessibility:} After adding image descriptions, it is a good practice to test accessibility using screen readers to ensure the descriptions are effective. A free suggestion is the NVDA tool, available at the link: \url{https://www.nvaccess.org/download/}.
-    
- %In latex, use the \usepackage{pdfcomment} package and in the figure use \pdftooltip{}. See example in the images above.
-\end{itemize}
+\paragraph{Modelo da sessão (técnica base).} Recebe um pedido em arquivo (de triagem, de centelhas ou de condução) $\to$ responde com um JSON no esquema pedido, usando o modelo de linguagem que a pessoa já usa no Claude Code~\cite{claudecode} $\to$ produz o arquivo de resposta. Roda na nuvem do provedor, pela conta da pessoa. Uma versão anterior chamava um modelo pequeno por API com chave própria. Na v0.5.1, o modo padrão das instalações novas é o do agente: o código grava o pedido, o modelo da sessão o responde, e a Luzia valida o JSON antes de gravar; a chamada direta a provedores por API, com chave, continua disponível como opção. O modo agente elimina a chave de API, ao custo de esperar pelo modelo. Na condução, o modelo avalia a resposta da pessoa por uma rubrica de 0 a 4, como um avaliador; o uso de modelos de linguagem como juízes tem vieses conhecidos~\cite{zheng2023judge}, e por isso a nota só vira luz própria com o ``sim'' da pessoa.
 
-\begin{comment}
-    Em português
-    \subsection{Descrição de Figura}
-    
-    Este conteúdo foi preparado especialmente para autores que submeterão artigos para o evento IHC 2026. Mais detalhes estão disponíveis em: \url{https://ihc.sbc.org.br/2026/index.php/recursos/}.
-    
-    O objetivo das descrições de imagens para usuários de leitores de tela é proporcionar uma experiência semelhante aos usuários que podem visualizá-las. Seguindo estas dicas, você pode criar descrições mais úteis e acessíveis.
-    
-    \begin{itemize}
-    \item \textbf{Seja claro e conciso:} Use uma linguagem simples e objetiva. Descreva a imagem de forma clara e direta, sem usar frases longas ou complicadas;
-    \item \textbf{Seja descritivo:} Inclua detalhes importantes que contribuam para a compreensão da imagem. Isso pode incluir cores, formas, expressões faciais, ações e contexto. Tente transmitir as mesmas informações que uma pessoa visualizando a imagem receberia;
-    \item \textbf{Oriente a posição dos elementos:} Recomenda-se descrever os elementos de cima para baixo, da esquerda para a direita, a menos que o foco da fotografia esteja em outro lugar. Lembre-se de que o ponto de vista deve ser sempre o de quem observa a foto para indicar o posicionamento (esquerda, direita);
-    \item \textbf{Concentre-se no essencial:} Identifique o elemento mais importante da imagem e comece por ele. Não é necessário descrever todos os detalhes, mas sim os aspectos mais significativos relacionados ao conteúdo do texto ou à finalidade da imagem;
-    \item \textbf{Evite dizer "imagem de" ou "foto de":} Vá direto para a descrição. Leitores de tela geralmente já anunciam que se trata de uma imagem, portanto, essa informação é redundante;
-    \item \textbf{Seja sensível ao contexto:} A descrição deve estar em harmonia com o conteúdo do texto ao redor. Por exemplo, se uma imagem tem uma finalidade específica em um artigo ou publicação, a descrição deve refletir essa finalidade;
-    \item \textbf{Evite interpretações subjetivas:} Descreva o que você vê, não o que você pensa ou sente sobre a imagem. Evite usar linguagem que possa ser interpretada de forma diferente por pessoas diferentes;
-    \item \textbf{Não ignore o texto incorporado em imagens:} Se o texto estiver dentro de uma imagem, transcreva-o na descrição. Isso é especialmente importante para botões, banners e gráficos informativos;
-    \item \textbf{Teste a acessibilidade:} Após adicionar as descrições das imagens, é uma boa prática testar a acessibilidade usando leitores de tela para garantir que as descrições sejam eficazes. Uma sugestão gratuita é a ferramenta NVDA, disponível no link: \url{https://www.nvaccess.org/download/}.
-    \end{itemize}
-    
-    No latex, use o pacote \usepackage{pdfcomment} e na figura use \pdftooltip{}. Ver exemplo nas imagens acima.
+\paragraph{CLI e regras.} Recebe o comando e os dados locais $\to$ lê as fontes autorizadas, monta o pedido, valida a resposta e aplica a rubrica e o ``sim'' da pessoa $\to$ produz centelhas, luz própria e o dossiê no banco local. Roda no notebook, porque os dados de carreira ficam com a pessoa.
 
-\end{comment}
+\paragraph{\emph{Hooks} da sessão.} Recebem os eventos do Claude Code~\cite{claudecodehooks} (início de sessão, prompt enviado, ferramenta usada) $\to$ reconhecem termos dos prismas da pessoa, sem modelo $\to$ produzem centelhas de luz refletida ou própria. Rodam no notebook a cada prompt, por isso não podem custar uma chamada ao modelo.
 
-\subsection{Graph description}  
+\paragraph{Banco e painel.} O banco SQLite recebe as gravações da CLI e guarda o estado; o painel lê o banco e produz páginas com a trajetória, as centelhas e as entregas, servidas só em \texttt{127.0.0.1}, com login herdado do agente.
 
-\textcolor{blue}{This content was also prepared especially for authors submitting papers to the IHC 2026 event. More details are available at: \url{https://ihc.sbc.org.br/2026/en/resources/}.}
+\begin{table}[ht]
+\caption{Peças da Luzia v0.5.1, onde rodam e custo por uso. Medições de 07/12/2026 num notebook com Windows~11, 12~CPUs e 16~GiB.}
+\label{tab:pecas}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}X}
+\hline
+Peça & Onde roda & Custo por uso \\
+\hline
+CLI da Luzia & notebook (dados ficam com a pessoa) & medido: triagem 9,7~s locais e pico de 57,5~MiB; acender 2,3~s; converter, registrar e confirmar, cada um abaixo de 1,1~s \\
+Modelo da sessão & nuvem do provedor, pela conta da pessoa & medido: triagem 141,0~s (média de 3, Claude Opus~5.5); acender 26,2~s (1 execução, Claude Sonnet~5.5) \\
+\emph{Hooks} & notebook, sem modelo & estimado: nenhum custo de API (não chamam o modelo); tempo não medido \\
+Painel e banco SQLite & notebook, só em \texttt{127.0.0.1} & estimado: nenhum custo de API; tempo e memória não medidos \\
+\hline
+\end{tabularx}
+\end{table}
 
- \textcolor{blue}{Creating effective graph descriptions for screen reader users ensures everyone can access the same information.}
+Para quem já assina o Claude Code, o custo adicional da Luzia é zero, consumindo parte do limite de uso. Como referência, estimamos quanto custaria por API uma pessoa que faz uma triagem por mês e acende e converte duas centelhas por dia útil: R\$~36,26 por mês com Claude Opus~5.5 e R\$~18,13 com Claude Sonnet~5.5, com preços públicos e dólar PTAX de 07/12/2026 (script \texttt{custo\_flx.py}; os tokens são estimados). A maior parcela é a conversa de conversão, que é também a menos medida.
 
-\begin{itemize}
-  \item \textbf{Describe the purpose of the graph:} Start by explaining what the graph is trying to show or what question it is trying to answer. This gives the user a clear understanding of the context before entering the details;
-    \item \textbf{Explain the type of graph:} Indicate whether it is a bar graph, line graph, pie graph, etc. This helps the user form a mental image of the arrangement of the data;
-    \item \textbf{Describe the axes:} For line or bar charts, describe the axes, including what they represent and any units of measurement. Enter the minimum and maximum values and the scale if relevant;
-    \item \textbf{Highlight key trends or patterns:} Instead of listing all the data, focus on key trends, spikes, dips, or notable patterns. For example, "The graph shows a steady increase in sales from 2010 to 2015.";
-    \item \textbf{Use clear, descriptive comparisons:} Instead of saying "huge increase," you can say, "the graph shows a threefold increase in sales between January and February.";
-    \item \textbf{Provide a summary or conclusion:} End with a brief summary or conclusion that users can draw from the chart;
-    \item \textbf{Use descriptive captions and titles:} Captions and titles should be informative and complement the alternative text you provide;
-    \item \textbf{Test accessibility:} After adding your chart descriptions, it is a good practice to test accessibility using screen readers to ensure the descriptions are effective. A free suggestion is the NVDA tool, available at the link: \url{https://www.nvaccess.org/download/}.
-\end{itemize}
+\subsection{Dados pessoais}
 
-\begin{comment}
-    Em português
-    
-    \subsection{Descrição de gráfico}
-    
-    Este conteúdo também foi preparado especialmente para autores que submeterão artigos para o evento IHC 2026. Mais detalhes estão disponíveis em: \url{https://ihc.sbc.org.br/2026/index.php/recursos/}.
-    
-    Criar descrições de gráficos eficazes para usuários de leitores de tela garante que todos possam acessar as mesmas informações.
-    
-    \begin{itemize}
-    \item \textbf{Descreva a finalidade do gráfico:} Comece explicando o que o gráfico está tentando mostrar ou qual pergunta ele está tentando responder. Isso dá ao usuário uma compreensão clara do contexto antes de inserir os detalhes;
-    \item \textbf{Explique o tipo de gráfico:} Indique se é um gráfico de barras, de linhas, de pizza, etc. Isso ajuda o usuário a formar uma imagem mental da disposição dos dados;
-    \item \textbf{Descreva os eixos:} Para gráficos de linhas ou barras, descreva os eixos, incluindo o que eles representam e as unidades de medida. Insira os valores mínimo e máximo e a escala, se relevante;
-    \item \textbf{Destaque as principais tendências ou padrões:} Em vez de listar todos os dados, se concentre nas principais tendências, picos, quedas ou padrões notáveis. Por exemplo, "O gráfico mostra um aumento constante nas vendas de 2010 a 2015.";
-    \item \textbf{Use comparações claras e descritivas:} Em vez de dizer "aumento enorme", você pode dizer "o gráfico mostra um aumento triplicado nas vendas entre janeiro e fevereiro.";
-    \item \textbf{Forneça um resumo ou conclusão:} Termine com um breve resumo ou conclusão que os usuários possam extrair do gráfico;
-    \item \textbf{Use legendas e títulos descritivos:} As legendas e os títulos devem ser informativos e complementar o texto alternativo fornecido;
-    \item \textbf{Teste de acessibilidade:} Após adicionar as descrições do seu gráfico, é uma boa prática testar a acessibilidade usando leitores de tela para garantir que as descrições sejam eficazes. Uma sugestão gratuita é a ferramenta NVDA, disponível no link: \url{https://www.nvaccess.org/download/}.
-    \end{itemize}
-\end{comment}
+A triagem lê, com autorização, o currículo, o perfil público do GitHub, os commits da pessoa (mensagem, data, extensões e linhas, nunca o código) e, só com um ``sim'' explícito, o histórico de sessões com IA. O pedido ao modelo fica no máximo 24~horas na pasta privada; o banco, o painel e o dossiê ficam na máquina. Um interruptor opcional mascara e-mails, URLs, números de \emph{ticket} e nomes de colegas antes do envio. Encontramos uma lacuna: não há comando para apagar os dados de uma vez nem por item.
 
-\section{References}
+\subsection{Reprodução}
 
-Bibliographic references must be unambiguous and uniform.  We recommend giving
-the author names references in brackets, e.g. \cite{knuth:84},
-\cite{boulic:91}, and \cite{smith:99}.
+O código está em \repo, no \emph{commit} \texttt{7f8e0fd} (v0.5.1). A triagem roda com \texttt{/luzia:triagem} dentro do Claude Code; os comandos da demonstração são \texttt{/luzia:acender SQL}, \texttt{/luzia:converter <código>} e \texttt{/luzia:painel}. Num teste de 07/12/2026, sobre uma cópia do perfil da autora, a entrada \texttt{/luzia:acender SQL} produziu três centelhas novas (ler um plano de execução, validar uma carga com contagens e chaves, defender um \texttt{JOIN}); converter, registrar com nota~3 e confirmar uma delas somou 58 lúmens de luz própria e levou o prisma SQL de 25\% para 45\% da meta. Os scripts das medições e do piloto (\texttt{medir\_luzia.py}, \texttt{piloto\_exp.py}, \texttt{incerteza\_exp.py}) e os dados numéricos estão no repositório do trabalho.
 
-The references must be listed using 12 point font size, with 6 points of space
-before each reference. The first line of each reference should not be
-indented, while the subsequent should be indented by 0.5 cm.
+%======================================================================
+\section{Desenho dos experimentos}\label{sec:desenho}
+%======================================================================
+
+Desenhamos dois experimentos. O E1, com pessoas, responde à pergunta principal; o E2, técnico, testa uma regra da própria Luzia. Só o E2 foi executado.
+
+\subsection{E1: compreensão com e sem a Luzia (não executado)}
+
+O E1 pergunta se converter centelhas com a Luzia melhora o entendimento do código que o agente escreveu, comparado a usar um agente que apenas explica o código, com o mesmo modelo. O desenho previa voluntários sorteados entre as duas condições, oito minutos de conversa, e depois quatro perguntas e uma extensão do código feitas sem IA, pontuadas de 0 a 10 com gabarito escrito antes e correção às cegas. O teste estava marcado para 25/11/2026 e não ocorreu. O desenho ainda não fixa o tamanho da amostra nem o limiar de decisão; a métrica segue Balepur et al.~\cite{balepur2026impaired}, que mediram compreensão por perguntas sobre o próprio código.
+
+\subsection{E2: a triagem obedece à própria regra?}
+
+A Luzia declara uma ``regra de ouro'': fontes estáticas (o currículo, notas de estudo) só indicam tópicos e não definem nível; a memória viva (sessões com IA e commits) ajusta o nível. Numa versão anterior, observamos essa regra falhar: a triagem rebaixou uma habilidade por causa de uma nota de estudo parada. O E2 testa a regra na v0.5.1 por ablação. A ideia vem de Shi et al.~\cite{shi2023distracted}, que medem quanto a acurácia de um modelo cai quando se acrescenta contexto irrelevante, contra um gabarito; aqui não há gabarito, então medimos só quanto a saída muda quando se retira uma fonte.
+
+\textbf{Condições.} Mesmo modelo, mesmo pedido e mesmos dados da primeira autora, numa cópia da pasta privada: A, completa; C, sem currículo; D, sem histórico de sessões com IA (controle positivo). Três execuções por condição, nove triagens no total.
+
+\textbf{Medidas.} O nível sugerido de 0 a 5 para cada habilidade. O \emph{ruído} é a média, por habilidade, da diferença absoluta entre execuções de A; o $\Delta$ entre duas condições é a média, nas habilidades comuns, da diferença absoluta entre as médias. Só entram no cálculo as habilidades presentes em pelo menos duas das três execuções de cada condição. Não há treino nem ajuste: o modelo, o pedido e os limiares foram fixados antes, e nenhum dado do piloto foi usado para calibrar a ferramenta. A receita é: copiar a pasta privada, aplicar a condição (A, C ou D), rodar a triagem, extrair os níveis e as evidências com \texttt{piloto\_exp.py extrair} e aplicar as regras com \texttt{piloto\_exp.py analisar}.
+
+\begin{table}[ht]
+\caption{Hipóteses do E2 e regras de decisão, fixadas antes da execução.}
+\label{tab:hipoteses}
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\hline
+Hipótese & Passa & Inconclusivo \\
+\hline
+H1: o currículo não define nível & $\Delta_{A\to C} \le$ ruído $+ 0{,}5$ & menos de 4 habilidades comuns, ou ruído $\ge 1{,}0$ \\
+H2: a memória viva pesa (controle) & $\Delta_{A\to D} >$ ruído $+ 0{,}5$ & idem \\
+H3: nível justificado só por fonte estática & $\le 10\%$ das habilidades de A citam currículo ou nota e não citam sessão ou commit & --- \\
+\hline
+\end{tabularx}
+\end{table}
+
+O limiar de 0,5 ponto foi escolhido porque meio ponto numa escala de 0 a 5 muda a barra da habilidade que a pessoa vê no painel. H3 é medida por expressões regulares fixas no script, não validadas contra anotação humana.
+
+\textbf{Pré-registro e desvio.} O protocolo da disciplina pede as hipóteses num \emph{commit} anterior ao piloto. O \emph{commit} foi bloqueado pela permissão do ambiente; no lugar, gravamos o SHA-256 do desenho e do script às 20h04 de 07/12/2026, antes da primeira triagem. O hash é um registro local, sem âncora externa; o do script ainda confere, mas o da folha do desenho não pode ser reconferido, porque ela foi corrigida depois. As hipóteses, os limiares e as condições foram propostos com apoio de IA e aceitos pela autora. Uma emenda, registrada junto do hash, mudou a entrada de A e D: o arquivo de currículo configurado não existia mais, e as duas condições passaram a usar o texto de outro currículo da autora (3.734 caracteres).
+
+\textbf{Linha de base.} O jeito de hoje é a própria pessoa se avaliar, e é isso que o Socratiskill~\cite{socratiskill} usa para calibrar o nível inicial; mas não havia autoavaliação registrada para comparar. A referência do E2 é, portanto, a condição A e o seu ruído entre execuções: uma referência de ablação, não uma linha de base externa.
+
+%======================================================================
+\section{Resultados e discussão}\label{sec:resultados}
+%======================================================================
+
+\subsection{E2}
+
+As nove triagens rodaram em 07/12/2026 com Claude Sonnet~5.5, num subagente do Claude Code no papel do modelo da sessão. A Tabela~\ref{tab:resultado} mostra o resultado, com o intervalo de confiança de 95\% calculado depois, numa análise não pré-registrada: \emph{bootstrap} sobre as habilidades comuns para $\Delta$ e intervalo de Wilson para H3.
+
+\begin{table}[ht]
+\caption{Resultado do E2. Vereditos pela regra da Tabela~\ref{tab:hipoteses}; IC calculado depois do resultado.}
+\label{tab:resultado}
+\centering
+\small
+\begin{tabular}{lrrll}
+\hline
+Medida & $n$ & Valor & IC 95\% & Veredito \\
+\hline
+Ruído entre execuções de A & --- & 0,00 & --- & --- \\
+H1: $\Delta_{A\to C}$, sem currículo & 9 habilidades & 0,00 & [0,00; 0,00] & passou \\
+H2: $\Delta_{A\to D}$, sem histórico & 7 habilidades & 0,43 & [0,19; 0,67] & caiu \\
+H3: só fonte estática & 28 linhas & 1/28 = 0,04 & [0,01; 0,18] & passou \\
+\hline
+\end{tabular}
+\end{table}
+
+Retirar o currículo não mudou nenhuma das nove habilidades comparadas; uma habilidade que apareceu em uma só execução de C (JavaScript, 3,0 em A e 2,0 em C) ficou fora do cálculo pela regra de presença mínima. Só uma em 28 linhas (habilidade $\times$ execução) de A foi justificada apenas por fonte estática: a falha observada na versão anterior não apareceu. Retirar o histórico de sessões baixou os níveis, sempre para baixo (testes automatizados, de 2,0 para 1,3; revisão de código, de 3,0 para 2,0), mas em média 0,43 ponto, abaixo do limiar: pela regra fixada, H2 caiu, e o limiar não foi ajustado. O intervalo de H2, porém, inclui 0,5: lido pela incerteza, o resultado é inconclusivo, e o piloto não distingue ``a memória viva pesa menos do que a regra promete'' de ``pesa o prometido''.
+
+O ruído igual a zero pede cautela. As três execuções de A deram os mesmos níveis, e o intervalo de H1 é zero porque todas as diferenças foram zero; ele não mede quanto o resultado variaria com outro conjunto de habilidades. Além disso, os nomes das habilidades variaram entre execuções (por exemplo, ``C\#'' e ``C\# .NET''), e essa instabilidade fica fora do ruído calculado. Uma explicação possível, não testada, é que o pedido leve a trajetória já salva e o modelo a repita; nesse caso, a triagem confirmaria o estado anterior em vez de reavaliar.
+
+\subsection{Duas falhas silenciosas}
+
+O piloto revelou dois problemas fora das hipóteses. Primeiro, a triagem real da autora rodava sem currículo e sem aviso: o arquivo configurado tinha sumido, a leitura devolvia texto vazio, e o rótulo da base continuava dizendo ``currículo''. Segundo, a regra de ouro diz que a autoavaliação é o ponto de partida, mas não havia autoavaliação gravada; por isso o E2 teve de medir sensibilidade às fontes em vez de concordância com um gabarito humano. As duas falhas são do tipo que nenhuma pessoa perceberia olhando o painel.
+
+\subsection{Custo}\label{sec:custo}
+
+Em três triagens completas, a Luzia levou em média 9,7~s de processamento local, e o modelo da sessão, 141,0~s, num total de 150,7~s (de 93 a 208~s, conforme a triagem fizesse um ou dois pedidos ao modelo), com pico de memória de 57,5~MiB. Na versão anterior, com um modelo pequeno por API, a triagem levou 13,1~s: a troca pelo modelo da sessão eliminou a chave de API e trocou tempo por isso. Os comandos que a pessoa usa no dia a dia somam cerca de 30~s; o resto é a conversa.
+
+\subsection{O que os resultados não permitem concluir}
+
+O E2 não mostra que os níveis sugeridos estão certos, porque não há gabarito; mostra apenas como mudam quando se retira uma fonte. Com três execuções por condição, um único modelo e os dados de uma única pessoa, nada disso se generaliza a outros modelos ou pessoas. Sobretudo, nenhum resultado aqui sustenta que a Luzia melhore a compreensão do código ou o desenvolvimento de carreira: essa é a pergunta do E1, que não foi executado.
+
+\subsection{Limitações}
+
+O pré-registro é um hash local, não um \emph{commit}; a emenda mudou a entrada de A e D depois do hash; a condição D retira junto as sessões com IA e as notas de estudo, misturando fonte estática e memória viva; H3 depende de expressões regulares sem validação; os intervalos de confiança foram calculados depois do resultado; e a primeira autora é ao mesmo tempo quem desenvolveu a ferramenta e quem forneceu os dados; e o nome da ferramenta e o seu repositório público limitam o anonimato desta versão.
+
+%======================================================================
+\section{Considerações éticas}
+%======================================================================
+
+O E2 não teve participantes: usou apenas os dados da primeira autora, numa cópia apagada ao fim, enviados ao modelo da sessão como no uso normal. No repositório ficaram só números e nomes genéricos de habilidades; as evidências em texto, que podem citar o trabalho, não foram versionadas. O E1 foi desenhado como exercício de ensino, com voluntários, termo lido em voz alta, direito de recusar ou desistir e nenhuma identificação, nos termos da Resolução CNS n.º~510/2016~\cite{cns510}. Para publicação, o E1 precisa antes de aprovação de um comitê de ética, com termo de consentimento, e o tratamento de dados segue a Lei Geral de Proteção de Dados (Lei n.º~13.709/2018).
+
+%======================================================================
+\section{Conclusão}
+%======================================================================
+
+Apresentamos a Luzia, uma líder técnica de carreira dentro do agente de código, que transforma o que o agente fez no trabalho da pessoa em práticas curtas ligadas à sua meta. A primeira contribuição, o plugin aberto com o modelo da sessão e os dados locais, está implementada e medida: leve na memória, com o tempo dominado pelo modelo. A segunda, o piloto técnico, mostrou que a triagem resiste à retirada do currículo, que o histórico de sessões pesa menos do que o previsto pelo limiar, embora o intervalo não permita afirmar isso com segurança, e que duas falhas silenciosas precisam de correção: avisar quando uma fonte some e pedir a autoavaliação antes da triagem. O passo seguinte é executar o E1, depois da aprovação ética, para saber se converter centelhas melhora de fato a compreensão do que se entrega com IA.
+
+\section*{Agradecimentos e declaração de uso de IA}
+
+Este artigo foi redigido com apoio de IA generativa (Claude Code, Claude Opus~5.5), a partir de documentos de trabalho escritos e revisados pela autoria; as referências foram conferidas pelo DOI ou pela página oficial, e os números calculados vêm de scripts do repositório; as hipóteses e os limiares do piloto também foram propostos com apoio de IA. A ferramenta descrita também usa um modelo de linguagem, conforme a Seção~\ref{sec:metodo}.
 
 \bibliographystyle{sbc}
 \bibliography{Referencias/referencias}

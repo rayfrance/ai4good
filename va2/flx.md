@@ -42,10 +42,12 @@ Diagrama com as cores IA, regra e pessoa: [`arquitetura.md`](arquitetura.md).
 
 | uso | tokens (entrada → saída) | Opus 5.5 ($4 / $20 por milhão) | Sonnet 5.5 ($2 / $10 por milhão) | vezes por mês |
 |:--|:--|--:|--:|--:|
-| triagem (2 pedidos) | ~10.100 → ~4.900, **estimado** pelo tamanho dos pedidos do piloto de 07/12 (caracteres ÷ 4) | R$ 0,79 | R$ 0,40 | 1 |
+| triagem (2 pedidos) | ~10.100 → ~4.900, **estimado** pelo tamanho dos pedidos do piloto de 07/12 (caracteres ÷ 4) | R$ 0,78 | R$ 0,39 | 1 |
 | acender | ~1.800 → ~750, **estimado** (pedido de 7.045 caracteres medido; resposta suposta de 3.000) | R$ 0,13 | R$ 0,06 | 44 |
 | conversa de conversão | ~20.000 → ~2.000, **estimado sem medida** (contexto da sessão mais ~10 trocas curtas) | R$ 0,68 | R$ 0,34 | 44 |
-| **total por mês** | | **R$ 36,23** | **R$ 18,12** | |
+| **total por mês** | | **R$ 36,26** | **R$ 18,13** | |
+
+Totais calculados por [`tools/custo_flx.py`](../tools/custo_flx.py), sem arredondar as parcelas. *Correção de 09/12/2026 (IA), apontada pela auditoria cega do artigo: a versão anterior dizia R$ 36,23 e R$ 18,12, e a triagem R$ 0,79 e R$ 0,40, contas feitas à mão.*
 
 A conversa é a maior parcela e é a menos medida: o próximo número a medir.
 

@@ -13,7 +13,7 @@
 | 5 | a estimativa anterior era ~13 s e ~300 MiB | `flx.md`, anexo (estimativa de 11/11, versão Gemini) |
 | 6 | H1, sem o currículo: Δ 0,00 (passou); H2, sem o histórico das IAs: Δ 0,43 < 0,50 (caiu); H3: 1 de 28 skills só com fonte estática (passou) | `exp.md` § 5; `outputs/exp/piloto-resultado.md`, gerado por `tools/piloto_exp.py`; 9 triagens, 3 por condição, sem pessoas |
 | 8 | os comandos da tarefa somam cerca de 30 s; acender levou 26,2 s com Sonnet | teste de 07/12 em `banca.md` |
-| (custo) | Pro R$ 110 por mês, sem custo extra de API; por API seriam R$ 36,23 por mês (Opus) ou R$ 18,12 (Sonnet), **estimados** | `flx.md` § 2, com os preços e a PTAX de 07/12 |
+| (custo) | Pro R$ 110 por mês, sem custo extra de API; por API seriam R$ 36,26 por mês (Opus) ou R$ 18,13 (Sonnet), **estimados** | `flx.md` § 2 e `tools/custo_flx.py`, com os preços e a PTAX de 07/12 |
 
 ## perguntas previsíveis e onde está a resposta
 

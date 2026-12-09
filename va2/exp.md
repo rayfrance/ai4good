@@ -100,6 +100,15 @@ execuções por condição: A 3, C 3, D 3 · skills em A: 28
 > **O ruído zero chama atenção:** as 3 execuções de A deram os mesmos níveis. Uma explicação possível, não testada, é que o pedido já leva a trajetória salva e o modelo a repete. Se for isso, a triagem confirma o estado anterior em vez de reavaliar, o que também explicaria o H1.
 > **Dois achados fora das hipóteses:** (1) a triagem real da autora roda sem currículo e sem aviso: o arquivo configurado sumiu, a leitura devolve vazio, e o rótulo da base ainda diz "currículo"; (2) a regra de ouro "a autoavaliação é o ponto de partida" roda sem autoavaliação gravada.
 
+**Incerteza, calculada depois (09/12/2026, assistida por IA, análise posterior e não pré-registrada):** saída de `python tools/incerteza_exp.py` ([`outputs/exp/incerteza.md`](../outputs/exp/incerteza.md)), colada sem editar:
+
+| medida | n | valor | IC 95% | método |
+|:--|--:|--:|:--|:--|
+| H1 · Δ A→C, sem currículo | 9 skills | 0,00 | [0,00; 0,00] | bootstrap sobre as skills |
+| H2 · Δ A→D, sem histórico das IAs | 7 skills | 0,43 | [0,19; 0,67] | bootstrap sobre as skills |
+| H3 · fração só com fonte estática | 28 linhas skill × execução de A | 1/28 = 0,04 | [0,01; 0,18] | Wilson |
+
+O veredito de H2 segue "caiu" pela regra fixada antes; o intervalo, porém, inclui o limiar de 0,5, então o piloto não distingue "pesa menos que o prometido" de "pesa o prometido". O IC de H1 é zero porque as 9 diferenças foram todas zero: ele não mede o que o ruído entre execuções deixaria variar. O 28 de H3 conta linhas skill × execução, não skills distintas. Desde o commit `dd8b8e9` (09/12), `tools/piloto_exp.py` e os dados de `outputs/exp/` estão no repositório.
 
 ## 6 · o que mudou na ideia, sem IA
 

@@ -4,7 +4,7 @@
 
 **deck:** [`outputs/banca_demonstracao.pdf`](../outputs/banca_demonstracao.pdf), 8 slides, gerado por `python tools/build_banca_deck.py` (HTML em `outputs/banca/deck.html`, PDF pelo Chrome em modo headless). Para mudar uma frase, edite o script e rode de novo.
 
-**link do deck para o painel:** [preencha depois do push: link do PDF no GitHub]
+**link do deck para o painel:** https://github.com/rayfrance/ai4good/blob/feature/va2-sem3/outputs/banca_demonstracao.pdf (push de 09/12/2026, commit `dd8b8e9`; abre sem login)
 
 **vídeo de reserva:** [preencha: link do vídeo de 1 a 2 min]
 

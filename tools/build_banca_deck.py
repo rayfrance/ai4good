@@ -161,7 +161,7 @@ SLIDES = [
         <span class="pill">usa o modelo da sessão, sem chave de API</span>
         <span class="pill">dados na sua máquina</span>
       </div>
-      {foot('Luzia v0.5.1 · github.com/rayfrance/luzia', 4)}
+      {foot('Luzia v0.6.0 · github.com/rayfrance/luzia', 4)}
     </section>""",
 
     # 5 · custo
@@ -233,9 +233,9 @@ SLIDES = [
       <div class="grid" style="grid-template-columns: 1.45fr 1fr; margin-top:.2in; align-items:start;">
         <ol class="task" style="margin-top:0;">
           <li><span>No meu Claude Code, digite <code>/luzia:acender</code> e um prisma que você escolher: SQL, C#, JavaScript, Testes e Qualidade…</span></li>
-          <li><span>A Luzia acende 3 centelhas. Escolha uma e digite <code>/luzia:converter</code> com o código dela.</span></li>
-          <li><span>Responda com as suas palavras. Ela pergunta, avalia e registra a luz própria.</span></li>
-          <li><span>Abra <code>/luzia:painel</code> e veja onde essa luz entrou.</span></li>
+          <li><span>A Luzia acende 3 centelhas. Escolha uma e digite <code>/luzia:converter</code> com o título dela (ou um pedaço).</span></li>
+          <li><span>Responda com as suas palavras. Ela pergunta e avalia; com o seu <b>Sim, é minha</b>, a centelha passa a ser acesa por você.</span></li>
+          <li><span>Abra <code>/luzia:painel</code> e veja a centelha acesa por você e a luz própria do prisma.</span></li>
         </ol>
         <div class="card"><h3 class="org">por que no meu notebook</h3>
           <p style="font-size:14.5pt; line-height:1.4;">A Luzia não é um app para instalar: é um plugin que vive dentro do Claude Code de quem a usa. Ela usa o modelo dessa sessão e parte de uma triagem feita com os dados da pessoa (currículo, GitHub, commits).</p>

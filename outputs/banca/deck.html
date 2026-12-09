@@ -1,188 +1,314 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Luzia · banca 09/12</title><style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Luzia · demonstração 09/12/2026</title><style>
 @page { size: 13.333in 7.5in; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: #14121c; }
-body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; color: #f5f2fb; }
-.s { width: 13.333in; height: 7.5in; padding: 0.6in 0.75in 0.5in; position: relative;
-     page-break-after: always; break-after: page; overflow: hidden; background: #14121c; }
-.s.light { background: #f7f5fb; color: #1f1b2b; }
-.k { font-size: 15pt; letter-spacing: .14em; text-transform: uppercase; color: #f08a3c; font-weight: 600; }
-.light .k { color: #c2621c; }
-h1 { font-size: 38pt; line-height: 1.12; font-weight: 700; margin-top: .14in; max-width: 11.6in; }
-h1 em { font-style: normal; color: #b9a2f2; }
-.light h1 em { color: #6b4fc7; }
-.foot { position: absolute; left: .75in; right: .75in; bottom: .28in; font-size: 10.5pt; color: #8a8496;
-        display: flex; justify-content: space-between; gap: .4in; }
+:root {
+  --ink: #14121c; --ink2: #201d2b; --ink3: #2c2840; --paper: #f7f5fb; --white: #ffffff;
+  --lil: #b9a2f2; --lil-d: #6b4fc7; --org: #f08a3c; --org-d: #c2621c;
+  --txt: #f5f2fb; --txt-l: #1f1b2b; --mut: #a9a3b8; --mut-l: #5f5a6d;
+}
+html, body { background: var(--ink); }
+body { font-family: 'Segoe UI Variable Text', 'Segoe UI', Calibri, Arial, sans-serif; color: var(--txt);
+       -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.s { width: 1280px; height: 720px; padding: 54px 72px 64px; position: relative; overflow: hidden;
+     background: var(--ink); page-break-after: always; break-after: page; display: flex; flex-direction: column; }
+.s.light { background: var(--paper); color: var(--txt-l); }
+.k { font-size: 15pt; font-weight: 600; color: var(--org); display: flex; align-items: center; gap: 10px; }
+.k svg { width: 22px; height: 22px; }
+.light .k { color: var(--org-d); }
+h1 { font-family: 'Segoe UI Variable Display', 'Segoe UI', sans-serif; font-size: 40pt; line-height: 1.06;
+     font-weight: 700; letter-spacing: -0.015em; margin-top: 12px; max-width: 1100px; }
+h1.m { font-size: 34pt; }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 22px; font-size: 11pt; color: #8a8496;
+        display: flex; justify-content: space-between; align-items: center; gap: 30px; }
 .light .foot { color: #6f6a7c; }
-.grid { display: grid; gap: .3in; margin-top: .45in; }
-.card { background: #201d2b; border-radius: 14px; padding: .3in .32in; }
-.light .card { background: #ffffff; box-shadow: 0 2px 10px rgba(40,30,70,.10); }
-.card h3 { font-size: 17pt; margin-bottom: .1in; }
-.card p, .card li { font-size: 15pt; line-height: 1.38; }
-.muted { color: #a9a3b8; }
-.light .muted { color: #5f5a6d; }
-.q { font-size: 15pt; line-height: 1.4; font-style: italic; }
-.src { font-size: 11pt; color: #8a8496; margin-top: .12in; font-style: normal; }
-.light .src { color: #6f6a7c; }
-.big { font-size: 60pt; font-weight: 700; line-height: 1; }
-.lil { color: #b9a2f2; } .org { color: #f08a3c; }
-.light .lil { color: #6b4fc7; } .light .org { color: #c2621c; }
-.cover { display: flex; align-items: center; gap: .7in; height: 100%; }
-.cover svg { width: 3.6in; height: 3.6in; flex: none; }
-.cover .t { font-size: 80pt; font-weight: 700; line-height: 1; }
-.cover .sub { font-size: 24pt; margin-top: .25in; color: #b9a2f2; }
-.cover .sub2 { font-size: 24pt; margin-top: .08in; color: #f08a3c; }
-.cover .who { font-size: 14pt; margin-top: .6in; color: #a9a3b8; }
-.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: .22in; margin-top: .5in; }
-.step { background: #201d2b; border-radius: 14px; padding: .28in .26in; position: relative; }
-.step .n { width: .5in; height: .5in; border-radius: 50%; display: grid; place-items: center;
-           font-weight: 700; font-size: 16pt; color: #14121c; background: #b9a2f2; margin-bottom: .16in; }
-.step:nth-child(even) .n { background: #f08a3c; }
-.step h3 { font-size: 18pt; margin-bottom: .08in; }
-.step p { font-size: 14pt; line-height: 1.35; color: #d9d4e6; }
-.strip { margin-top: .35in; display: flex; gap: .22in; }
-.pill { background: #2a2638; border-radius: 999px; padding: .1in .26in; font-size: 14pt; }
-.bars { margin-top: .2in; }
-.bar { display: grid; grid-template-columns: 1.7in 1fr 1.5in; align-items: center; gap: .2in; margin: .14in 0; font-size: 14pt; }
-.track { height: .34in; background: #ebe7f3; border-radius: 6px; overflow: hidden; }
-.fill { height: 100%; border-radius: 6px; }
-.tag { display: inline-block; font-size: 12pt; font-weight: 600; padding: .04in .14in; border-radius: 999px;
-       background: #ffe7d4; color: #8a3f08; }
-.no { font-size: 46pt; font-weight: 700; line-height: 1.05; color: #c2621c; }
-ol.task { margin-top: .35in; padding-left: 0; list-style: none; counter-reset: t; }
-ol.task li { counter-increment: t; display: grid; grid-template-columns: .6in 1fr; align-items: start;
-             font-size: 17pt; line-height: 1.35; margin: .2in 0; }
-ol.task li::before { content: counter(t); width: .48in; height: .48in; border-radius: 50%; display: grid;
-             place-items: center; background: #b9a2f2; color: #14121c; font-weight: 700; font-size: 16pt; }
-code { font-family: Consolas, 'Courier New', monospace; background: #2a2638; color: #f5d7bf;
-       padding: .01in .1in; border-radius: 6px; font-size: .92em; white-space: nowrap; }
-</style></head><body><section class="s"><div class="cover"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><div>
+.foot .n { font-family: Bahnschrift, 'Segoe UI', sans-serif; font-size: 12pt; white-space: nowrap; }
+p, li { font-size: 15pt; line-height: 1.36; }
+b { font-weight: 650; }
+.mut { color: var(--mut); } .light .mut { color: var(--mut-l); }
+.lil { color: var(--lil); } .org { color: var(--org); }
+.light .lil { color: var(--lil-d); } .light .org { color: var(--org-d); }
+.num { font-family: Bahnschrift, 'Segoe UI', sans-serif; font-weight: 600; letter-spacing: -0.01em; line-height: 1; }
+code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: .9em; background: var(--ink3); color: #f5d7bf;
+       padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+.light code { background: #ece7f6; color: #5a3fae; }
+
+/* citações da autora: régua laranja, sem itálico para leitura a distância */
+.q { border-left: 4px solid var(--org); padding: 2px 0 2px 18px; font-size: 15pt; line-height: 1.38; }
+.light .q { border-left-color: var(--org-d); }
+.q.l { border-left-color: var(--lil); } .light .q.l { border-left-color: var(--lil-d); }
+.by { font-size: 12pt; color: #8a8496; margin-top: 6px; }
+.light .by { color: #6f6a7c; }
+
+.panel { background: var(--white); border-radius: 18px; padding: 24px 26px; box-shadow: 0 1px 0 #e6e0f1, 0 10px 30px rgba(60,40,110,.07); }
+.panel.dark { background: var(--ink); color: var(--txt); box-shadow: none; }
+.light .panel.dark .mut { color: var(--mut); }
+.tight .panel { padding: 20px 22px; }
+.dpanel { background: var(--ink2); border-radius: 18px; padding: 24px 26px; }
+.h3 { font-size: 17pt; font-weight: 700; margin-bottom: 8px; }
+.tag { display: inline-block; font-size: 12pt; font-weight: 650; padding: 2px 12px; border-radius: 999px; vertical-align: 2px; }
+.tag.ok { background: #e4f3e6; color: #24652f; } .tag.no { background: #ffe5d3; color: #8a3f08; }
+
+/* capa */
+.cover { flex-direction: row; align-items: center; padding: 0 0 0 96px;
+         background: radial-gradient(circle at 78% 46%, rgba(185,162,242,.20) 0, rgba(240,138,60,.08) 22%, rgba(20,18,28,0) 46%), var(--ink); }
+.cover .l { flex: 1; }
+.cover .t { font-family: 'Segoe UI Variable Display', 'Segoe UI', sans-serif; font-size: 120pt; font-weight: 700;
+            letter-spacing: -0.035em; line-height: .95; }
+.cover .tag1 { font-size: 30pt; line-height: 1.18; margin-top: 22px; max-width: 640px; font-weight: 500; }
+.cover .tag2 { font-size: 17pt; margin-top: 22px; color: var(--lil); }
+.cover .star { width: 430px; height: 430px; margin-right: 90px; flex: none; }
+.cover .star svg { width: 100%; height: 100%; }
+.cover .who { position: absolute; left: 96px; bottom: 44px; font-size: 15pt; color: var(--mut); }
+.cover .foot { left: auto; }
+
+/* problema */
+.stat { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; }
+.stat .num { font-size: 76pt; }
+.stat .lb { font-size: 15pt; line-height: 1.3; margin-top: 8px; }
+.meter { height: 12px; border-radius: 6px; background: #ece7f6; margin-top: 14px; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 6px; }
+.band { margin-top: auto; border-radius: 14px; padding: 14px 22px; font-size: 17pt; display: flex; gap: 14px; align-items: baseline; }
+.light .band { background: #ece7f6; color: var(--txt-l); }
+
+/* como funciona */
+.flow { display: grid; grid-template-columns: 1fr 1.2fr 1.38fr 1.08fr 0.86fr; gap: 0; margin-top: 20px; align-items: stretch; }
+.st { background: var(--ink2); border-radius: 16px; padding: 16px 16px 14px; position: relative; margin-right: 22px; display: flex; flex-direction: column; }
+.st:last-child { margin-right: 0; }
+.st::after { content: ''; position: absolute; right: -19px; top: 34px; border: 8px solid transparent; border-left: 11px solid var(--org); }
+.st:last-child::after { display: none; }
+.st.core { background: #2d2547; box-shadow: inset 0 0 0 2px var(--lil); }
+.st .i { font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 15pt; width: 34px; height: 34px; border-radius: 50%;
+         display: grid; place-items: center; background: var(--lil); color: var(--ink); margin-bottom: 10px; }
+.st:nth-child(even) .i { background: var(--org); }
+.st .h { font-size: 18pt; font-weight: 700; margin-bottom: 6px; line-height: 1.15; }
+.st p { font-size: 15pt; line-height: 1.3; color: #ddd8ea; }
+.st .ex { margin-top: auto; padding-top: 10px; font-size: 13pt; line-height: 1.3; color: #f5d7bf; }
+.pills { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.pill { border: 1.5px solid #3b3552; border-radius: 999px; padding: 3px 13px; white-space: nowrap; font-size: 15pt; color: #ddd8ea; }
+
+/* barras */
+.bars .row { display: grid; grid-template-columns: 150px 1fr 110px; align-items: center; gap: 14px; margin: 10px 0; font-size: 15pt; }
+.bars .tr { height: 26px; background: #ece7f6; border-radius: 6px; overflow: hidden; }
+.bars .tr i { display: block; height: 100%; border-radius: 6px; }
+.bars .v { font-family: Bahnschrift, sans-serif; font-size: 17pt; font-weight: 600; text-align: right; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip { background: #f3eefb; border-radius: 8px; padding: 3px 10px; font-size: 15pt; }
+.chip b { font-family: Bahnschrift, sans-serif; }
+
+/* demo */
+ol.task { list-style: none; counter-reset: t; }
+ol.task li { counter-increment: t; display: grid; grid-template-columns: 56px 1fr; align-items: start; font-size: 19pt;
+             line-height: 1.36; margin: 0 0 26px; }
+ol.task li::before { content: counter(t); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+             background: var(--lil); color: var(--ink); font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 16pt; margin-top: 1px; }
+ol.task li:nth-child(even)::before { background: var(--org); }
+</style></head><body><section class="s cover"><div class="l">
       <div class="t">Luzia</div>
-      <div class="sub">a líder técnica de carreira dentro do agente</div>
-      <div class="sub2">da luz refletida à luz própria</div>
-      <div class="who">Rayane France · Tópicos Avançados em IA · AI4Good · UFRPE 2026.2 · banca de 09/12/2026</div>
-    </div></div></section>
+      <div class="tag1">a líder técnica de carreira dentro do agente de código</div>
+      <div class="tag2">plugin do Claude Code · v0.6.0 · código aberto</div>
+    </div>
+    <div class="star"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg></div>
+    <div class="who">Rayane France · AI4Good · UFRPE 2026.2 · 09/12/2026</div>
+    <div class="foot"><span></span><span class="n">1 / 9</span></div>
+    </section>
 <section class="s light">
-      <div class="k">o problema e quem sofre</div>
-      <h1>Com a IA fazendo a maior parte das tarefas, <em>quem programa entrega o que não domina</em></h1>
-      <div class="grid" style="grid-template-columns: 1.15fr 1fr;">
-        <div class="card">
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>O problema e quem sofre</span></div>
+      <h1>Com a IA fazendo a maior parte das tarefas, quem programa entrega o que não domina</h1>
+      <div style="display:grid; grid-template-columns: 1fr 1.02fr; gap: 40px; margin-top: 30px;">
+        <div style="display:flex; flex-direction:column; gap:18px; padding-top:6px;">
           <p class="q">“[…] com a mudança de paradigma na programação, em que a maior parte das tarefas é feita com inteligência artificial, a presença e o acompanhamento de um líder técnico tornaram-se escassos.”</p>
-          <p class="src">Rayane, rascunho do sem1</p>
+          <p class="q">“A oportunidade de adquirir habilidades acaba sendo mais escassa, uma vez que quem as executa são as ferramentas.”</p>
+          <div class="by">Rayane France, autora</div>
         </div>
-        <div class="card">
-          <div style="display:flex; gap:.35in; align-items:flex-end;">
-            <div><div class="big org">0,63</div><div class="muted" style="font-size:13pt;">com o agente que edita o código</div></div>
-            <div><div class="big lil">0,86</div><div class="muted" style="font-size:13pt;">com o chatbot que só dá trechos</div></div>
+        <div class="panel">
+          <p style="font-size:15pt; font-weight:600;">Acerto ao explicar o propósito de um trecho do próprio código</p>
+          <div class="stat">
+            <div><div class="num org">0,63</div><div class="meter"><i style="width:63%; background:var(--org-d);"></i></div>
+              <div class="lb">com o agente que edita o código</div></div>
+            <div><div class="num lil">0,86</div><div class="meter"><i style="width:86%; background:var(--lil-d);"></i></div>
+              <div class="lb">com o chatbot que só dá trechos</div></div>
           </div>
-          <p style="font-size:14pt; margin-top:.2in;">acerto ao explicar o propósito de um trecho <b>do próprio código</b> (p = 0,004)</p>
-          <p class="src">54 estudantes, GPT-4.1 nas duas condições. Balepur et al., 2026, <i>(Im)Paired Programming</i>, preprint arXiv:2607.26375, Tabela 7</p>
+          <p class="mut" style="margin-top:14px;">p = 0,004 · 54 estudantes, GPT-4.1 nas duas condições</p>
         </div>
       </div>
-      <div class="foot"><span>quem sofre: profissionais técnicos que trabalham o dia todo com um agente de código</span><span>2 / 8</span></div>
+      <div class="band"><b class="org">Quem sofre</b><span>profissionais técnicos que trabalham o dia todo com um agente de código</span></div>
+      <div class="foot"><span>Balepur et al., 2026, <i>(Im)Paired Programming</i>, arXiv:2607.26375, Tabela 7</span><span class="n">2 / 9</span></div>
     </section>
 <section class="s light">
-      <div class="k">o que já existe e o que a Luzia acrescenta</div>
-      <h1>O apoio de hoje olha para o código. <em>A Luzia olha para a carreira.</em></h1>
-      <div class="grid" style="grid-template-columns: 1fr 1fr 1.1fr;">
-        <div class="card"><h3>Pear · produto mais próximo</h3>
-          <p class="q">“Achei o Pear muito parecido com a minha ideia, mas ele se restringe ao código que está sendo construído.”</p>
-          <p class="src">Rayane, sem1 · github.com/MitchTheStonky/pear</p></div>
-        <div class="card"><h3>From Junior to Senior · artigo mais próximo</h3>
-          <p class="q">“[…] relata exatamente o papel importante de um sênior na carreira de um júnior […]”</p>
-          <p class="src">Rayane, sem1 · Feng, Yun e Wang, CHI 2026, doi:10.1145/3772318.3791642</p></div>
-        <div class="card" style="background:#1f1b2b; color:#f5f2fb;"><h3 class="org">A Luzia</h3>
-          <p class="q">“A proposta é que o mentor atue como um líder técnico responsável pelo desenvolvimento do usuário”, ligado à meta de carreira que a pessoa declara.</p>
-          <p class="src" style="color:#a9a3b8;">o óbvio deixado de lado: um apoio focado só no código</p></div>
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>O que já existe e a ideia óbvia que ficou de fora</span></div>
+      <h1 class="m">Os apoios de hoje ensinam o código da sessão.<br>A Luzia cuida da carreira.</h1>
+      <div class="tight" style="display:grid; grid-template-columns: 1fr 1fr 1.08fr; gap: 20px; margin-top: 18px;">
+        <div class="panel">
+          <div class="h3">Pear</div>
+          <p class="mut" style="font-size:15pt;">produto mais próximo</p>
+          <p style="margin-top:8px;">Observa o agente no repositório e ensina nas pausas, mas ensina o código da sessão, sem plano de carreira.</p>
+          <p class="q" style="margin-top:12px;">“Achei o Pear muito parecido com a minha ideia, mas ele se restringe ao código que está sendo construído.”</p>
+        </div>
+        <div class="panel">
+          <div class="h3">From Junior to Senior</div>
+          <p class="mut" style="font-size:15pt;">Feng, Yun e Wang, CHI 2026</p>
+          <p style="margin-top:8px;">Mostrou que juniores oscilam entre depender demais da IA e evitá-la, e que seniores têm o olhar para guiá-los.</p>
+          <p style="margin-top:10px;"><b>Mas não construiu nem testou um mentor.</b></p>
+        </div>
+        <div class="panel dark">
+          <div class="h3" style="color:var(--org);">A Luzia</div>
+          <p class="q l" style="margin-top:10px;">“A proposta é que o mentor atue como um líder técnico responsável pelo desenvolvimento do usuário”</p>
+          <p style="margin-top:12px; color:#ddd8ea;">ligada à meta de carreira que a pessoa declara.</p>
+        </div>
       </div>
-      <div class="foot"><span>seleção do cmp.md § 4 e decisões do sem1 (04/11/2026)</span><span>3 / 8</span></div>
+      <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap: 30px; margin-top: 14px; align-items:start;">
+        <div class="band" style="margin-top:0; display:block; font-size:15pt; line-height:1.36;">
+          <b>A ideia óbvia deixada de lado:</b> mais um tutor do código da sessão.
+          <b>Por quê:</b> o código muda a cada tarefa; a carreira é o que fica. A Luzia mede o que é seu rumo à meta.
+        </div>
+        <div><p class="q">“Mas a ideia não é retroceder e ser contra a adoção do uso de IA.”</p><div class="by">Rayane France, autora</div></div>
+      </div>
+      <div class="foot"><span>github.com/MitchTheStonky/pear · Feng, Yun e Wang, CHI 2026, doi:10.1145/3772318.3791642</span><span class="n">3 / 9</span></div>
     </section>
 <section class="s">
-      <div class="k">como funciona</div>
-      <h1>Enquanto o agente trabalha, <em>a Luzia transforma o que ele fez em aprendizado seu</em></h1>
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Como funciona</span></div>
+      <h1 class="m">Do que o agente fez ao que é seu, em cinco passos</h1>
       <div class="flow">
-        <div class="step"><div class="n">1</div><h3>Centelha</h3><p>um conceito que apareceu no seu trabalho com o agente</p></div>
-        <div class="step"><div class="n">2</div><h3>Conversão</h3><p>você explica, decide e defende, no tempo de espera de uma tarefa longa</p></div>
-        <div class="step"><div class="n">3</div><h3>Luz própria</h3><p>o quanto de cada prisma (skill) da sua meta você já domina</p></div>
-        <div class="step"><div class="n">4</div><h3>Dossiê</h3><p>evidências do que é seu, para levar ao líder ou ao PDI</p></div>
+        <div class="st"><div class="i">1</div><div class="h">Centelha</div>
+          <p>um conceito que apareceu no seu trabalho com o agente; vale N&nbsp;lm</p>
+          <div class="ex">.NET · vale 70 lm · acesa pelo agente</div></div>
+        <div class="st"><div class="i">2</div><div class="h">Quem acendeu</div>
+          <p>a Luzia lê a sessão com o modelo da própria sessão (sem chave de API) e decide se foi o agente ou você</p></div>
+        <div class="st core"><div class="i">3</div><div class="h">Converter</div>
+          <p>você explica o porquê; ela pergunta e avalia de 0 a 4. Com 3 ou 4 e o seu “Sim, é minha”, a centelha passa a ser <b style="color:#fff;">acesa por você</b>. “Não é minha” desfaz.</p></div>
+        <div class="st"><div class="i">4</div><div class="h">Luz própria por prisma</div>
+          <p>soma em lm rumo ao alvo de cada skill da meta</p>
+          <div class="ex">Luz própria 340 lm · refletida 1057 lm · alvo 600 lm</div></div>
+        <div class="st"><div class="i">5</div><div class="h">Dossiê</div>
+          <p>evidências do que é seu, para o líder ou o PDI</p></div>
       </div>
-      <div class="strip">
-        <span class="pill">plugin do Claude Code · comandos <code>/luzia:*</code></span>
-        <span class="pill">usa o modelo da sessão, sem chave de API</span>
+      <div class="pills">
+        <span class="pill">plugin do Claude Code</span>
+        <span class="pill">modelo da sessão, sem chave de API</span>
         <span class="pill">dados na sua máquina</span>
+        <span class="pill">contextos separados: emprego, freela, estudo</span>
       </div>
-      <div class="foot"><span>Luzia v0.6.0 · github.com/rayfrance/luzia</span><span>4 / 8</span></div>
+      <div style="margin-top:16px;">
+        <p class="q l" style="color:#ddd8ea;">“Captura oportunidades de desenvolvimento de habilidade e aprimoramento da carreira, estimulando a internalização dos domínios necessários […] para que o usuário tenha propriedade intelectual do que está produzindo na sessão/projeto”</p>
+      </div>
+      <div class="foot"><span>Luzia v0.6.0 · github.com/rayfrance/luzia</span><span class="n">4 / 9</span></div>
     </section>
 <section class="s light">
-      <div class="k">quanto custa, medido na v0.5.1</div>
-      <h1>Leve na memória. <em>O tempo é o do modelo da sessão.</em></h1>
-      <div class="grid" style="grid-template-columns: 1.5fr 1fr; margin-top:.35in;">
-        <div class="card">
-          <h3>tempo total de uma triagem</h3>
-          <div class="bars">
-            <div class="bar"><span>estimado (flx)</span><div class="track"><div class="fill" style="width:8.6%; background:#cfc6e6;"></div></div><b>~13 s</b></div>
-            <div class="bar"><span>medido</span><div class="track" style="display:flex;"><div class="fill" style="width:6.5%; background:#c2621c; border-radius:6px 0 0 6px;"></div><div class="fill" style="width:93.5%; background:#6b4fc7; border-radius:0 6px 6px 0;"></div></div><b>150,7 s</b></div>
-          </div>
-          <p style="font-size:12.5pt; margin:.04in 0 0 1.9in;"><span class="org">■</span> Luzia 9,7 s &nbsp; <span class="lil">■</span> modelo 141,0 s</p>
-          <h3 style="margin-top:.25in;">pico de memória</h3>
-          <div class="bars">
-            <div class="bar"><span>estimado (flx)</span><div class="track"><div class="fill" style="width:100%; background:#f3d2b8;"></div></div><b>~300 MiB</b></div>
-            <div class="bar"><span>medido</span><div class="track"><div class="fill" style="width:19.2%; background:#c2621c;"></div></div><b>57,5 MiB</b></div>
-          </div>
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Como foi feito e como repetir</span></div>
+      <h1 class="m">Dados da própria pessoa, guardados na máquina dela, e código aberto para repetir</h1>
+      <div style="display:grid; grid-template-columns: 0.9fr 1.12fr 1fr; gap: 20px; margin-top: 24px;">
+        <div class="panel">
+          <div class="h3 lil">De onde vêm os dados</div>
+          <p>Triagem com currículo, GitHub, commits e o histórico do Claude Code só das pastas do contexto.</p>
+          <p style="margin-top:10px;">A pessoa declara a meta, por exemplo <b>Júnior 3 → Plena</b>.</p>
         </div>
-        <div class="card">
-          <h3>por que</h3>
-          <p style="font-size:14.5pt; line-height:1.4;">Na v0.5.1 a Luzia não chama o modelo: ela prepara o pedido, e o agente da sessão (aqui, Claude Opus 5.5 num subagente) responde. Sem chave de API, mas a triagem espera o modelo.</p>
-          <p style="font-size:14.5pt; line-height:1.4; margin-top:.18in;">Variou de 93 a 208 s: a triagem faz 1 ou 2 pedidos ao modelo.</p>
+        <div class="panel">
+          <div class="h3 org">Cuidado com as pessoas</div>
+          <p>Tudo fica na máquina da pessoa. Contextos isolados (emprego, freela, estudo); um hook bloqueia ler pastas de outro contexto. Nada vai ao gestor sem prévia. “Não é minha” desfaz qualquer luz automática. Nomes de empresa nunca vão para o repositório.</p>
+          <p class="mut" style="margin-top:8px;">Sem pessoas no teste ainda (slide 7).</p>
+        </div>
+        <div class="panel dark">
+          <div class="h3 lil">Como repetir</div>
+          <p>Instalar em 2 linhas:</p>
+          <p style="margin-top:6px; font-size:14pt; line-height:1.7;"><code>/plugin marketplace add rayfrance/luzia</code><br><code>/plugin install luzia@luzia</code></p>
+          <p style="margin-top:8px;"><b class="num" style="font-size:20pt; color:var(--org);">613</b> testes automatizados + <b class="num" style="font-size:20pt; color:var(--org);">5</b> de ponta a ponta no navegador (Playwright)</p>
+          <p style="margin-top:6px;">Medição: <code>tools/medir_luzia.py</code></p>
         </div>
       </div>
-      <div class="foot"><span>média de 3 triagens em 07/12/2026 · Luzia v0.5.1 (7f8e0fd) · notebook Windows 11, 12 CPUs, 16 GiB · tools/medir_luzia.py</span><span>5 / 8</span></div>
+      <div style="margin-top:auto;"><p class="q">“porém a metodologia aplicada nessa prática ainda precisa ser refinada”</p><div class="by">Rayane France, autora</div></div>
+      <div class="foot"><span>código aberto: github.com/rayfrance/luzia · v0.6.0, commit 8adf3f1</span><span class="n">5 / 9</span></div>
     </section>
 <section class="s light">
-      <div class="k">o resultado do teste e o que ele não mostra</div>
-      <div class="grid" style="grid-template-columns: 1fr 1fr; margin-top:.3in;">
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Quanto custa</span></div>
+      <h1 class="m">Leve: a Luzia roda local.<br>O tempo do modelo é o da sessão.</h1>
+      <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap: 24px; margin-top: 24px;">
+        <div class="panel" style="padding:20px 26px;">
+          <div style="display:flex; gap:44px; align-items:flex-end;">
+            <div><div class="num org" style="font-size:58pt;">0,5 s</div><p class="mut">por comando, em média</p></div>
+            <div><div class="num lil" style="font-size:58pt;">33 MiB</div><p class="mut">pico de memória por comando</p></div>
+          </div>
+          <div class="bars" style="margin-top:12px;">
+            <p style="font-weight:650;">Tempo por execução</p>
+            <div class="row"><span class="mut">linha de base</span><div class="tr"><i style="width:100%; background:#cfc6e6;"></i></div><span class="v">~13 s</span></div>
+            <div class="row"><span>medido</span><div class="tr"><i style="width:3.8%; background:var(--org-d);"></i></div><span class="v org">0,5 s</span></div>
+            <p style="font-weight:650; margin-top:10px;">Pico de memória</p>
+            <div class="row"><span class="mut">linha de base</span><div class="tr"><i style="width:100%; background:#cfc6e6;"></i></div><span class="v">~300 MiB</span></div>
+            <div class="row"><span>medido</span><div class="tr"><i style="width:11%; background:var(--lil-d);"></i></div><span class="v lil">33 MiB</span></div>
+          </div>
+          <div class="chips">
+            <span class="chip">hoje <b>0,56</b></span><span class="chip">centelhas <b>0,42</b></span><span class="chip">converter <b>0,53</b></span>
+            <span class="chip">registrar <b>0,50</b></span><span class="chip">confirmar <b>0,57</b></span><span class="chip">tarefa inteira <b>≈ 2,6 s</b></span>
+          </div>
+        </div>
+        <div class="panel dark" style="padding:22px 24px;">
+          <div class="h3 org">Por quê</div>
+          <p style="color:#ddd8ea;">Na 0.6 os comandos não chamam modelo: são Python local lendo um SQLite.</p>
+          <p style="color:#ddd8ea; margin-top:10px;">O que chama modelo (acender centelhas, ler a sessão) usa o modelo da própria sessão do Claude Code, sem chave de API; esse tempo é o do modelo.</p>
+          <p style="color:#ddd8ea; margin-top:10px;">Na versão anterior, uma triagem completa levou <b style="color:#fff;">150,7 s</b>, dos quais <b style="color:#fff;">141,0 s</b> eram do modelo (média de 3, 07/12/2026, v0.5.1).</p>
+          <p class="mut" style="margin-top:10px;">Linha de base: estimativa feita antes de medir, para a versão que chamava o modelo por API.</p>
+        </div>
+      </div>
+      <div class="foot"><span>medição 09/12/2026 · Luzia v0.6.0 (8adf3f1) · tools/medir_luzia.py · 3 repetições · Windows 11, 12 CPUs, 15,7 GiB RAM</span><span class="n">6 / 9</span></div>
+    </section>
+<section class="s light">
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>O que o resultado mostra e o que não mostra</span></div>
+      <div style="display:grid; grid-template-columns: 1fr 1.05fr; gap: 34px; margin-top: 16px;">
         <div>
-          <div class="no">O teste de 25/11 não rodou.</div>
-          <p style="font-size:16pt; line-height:1.4; margin-top:.3in;">O planejado: Luzia × um agente que explica o código, mesmo modelo, 8 min de conversa, depois 4 perguntas e uma extensão sem IA (0 a 10 pontos), com correção às cegas.</p>
-          <p style="font-size:16pt; line-height:1.4; margin-top:.2in;"><b>Por isso, não dá para afirmar</b> que a Luzia melhora a compreensão do código nem a evolução na carreira. É a próxima medida.</p>
+          <div style="font-family:'Segoe UI Variable Display','Segoe UI',sans-serif; font-size:31pt; font-weight:700; line-height:1.1; letter-spacing:-0.01em;">Ainda não dá para afirmar que a Luzia melhora a compreensão do código.</div>
+          <p style="margin-top:16px;">O teste com pessoas não rodou: Luzia × um agente que explica o código, mesmo modelo, 8 min, 4 perguntas + uma extensão sem IA, 0 a 10 pontos, correção às cegas. <b>É a próxima medida.</b></p>
         </div>
-        <div class="card">
-          <h3>a falha que eu já vi</h3>
-          <p class="q">“[…] a Luzia sugeriu DDD 1/5 só porque a minha nota do capítulo 1 estava parada no vault do obsidian […]. O certo seria partir da minha autoavaliação, e quem sofre sou eu, com um mapa e um plano de estudo errados.”</p>
-          <p class="src">Rayane, sem2 (versão de 11/11)</p>
-          <h3 style="margin-top:.25in;">na v0.5.1, piloto de 07/12 (9 triagens, sem pessoas)</h3>
-          <p style="font-size:15pt; line-height:1.38;"><b>Sem o currículo:</b> nenhum nível mudou (passou). <b>Sem o histórico das IAs:</b> os níveis caíram 0,43 ponto, abaixo do limiar de 0,5 (caiu): a memória viva pesa menos do que a regra promete. Não há gabarito: a autoavaliação não está gravada.</p>
-          <p class="src">va2/exp.md § 5 · tools/piloto_exp.py · hipóteses fixadas antes de rodar</p>
+        <div class="panel" style="padding:20px 24px;">
+          <div class="h3" style="font-size:16pt;">Piloto técnico de ablação, sem pessoas</div>
+          <p class="mut" style="margin-top:-4px;">9 triagens, 07/12/2026, versão anterior 0.5.1 · hipóteses fixadas antes de rodar</p>
+          <p style="margin-top:12px;"><span class="tag ok">passou</span> <b>Sem o currículo:</b> nenhum nível mudou.</p>
+          <p style="margin-top:10px;"><span class="tag no">não passou</span> <b>Sem o histórico das IAs:</b> os níveis caíram 0,43 ponto, abaixo do limiar de 0,5. A memória viva pesa menos do que a regra promete.</p>
         </div>
       </div>
-      <div class="foot"><span>teste com pessoas: va2/sem3-kit.md, tabela outputs/sem3/tabela.csv vazia · piloto técnico: outputs/exp/piloto.csv</span><span>6 / 8</span></div>
-    </section>
-<section class="s">
-      <div class="k">visão de futuro</div>
-      <h1>Na empresa, a Luzia é <em>mão dupla</em></h1>
-      <div class="grid" style="grid-template-columns: 1fr 1fr;">
-        <div class="card"><h3 class="lil">para o colaborador</h3>
-          <p class="q">“A Luzia pode ajudar o colaborador a aprender enquanto usa IA, evitando o débito técnico que surge com o uso massivo dessa tecnologia.”</p></div>
-        <div class="card"><h3 class="org">para o gestor</h3>
-          <p class="q">“Também oferece ao gestor uma visão clara da evolução do projeto e dos colaboradores, permitindo avaliar se o investimento em produtividade está realmente gerando resultados.”</p></div>
+      <div style="display:grid; grid-template-columns: 1.45fr 1fr; gap: 30px; margin-top: 30px; align-items:end;">
+        <div>
+          <div class="h3 org" style="font-size:16pt;">A falha que eu já vi</div>
+          <p class="q">“Com o histórico entre IAs, a Luzia sugeriu DDD 1/5 só porque a minha nota do capítulo 1 estava parada no vault do obsidian que eu pedi para entrar na triagem.” “O certo seria partir da minha autoavaliação, e quem sofre sou eu, com um mapa e um plano de estudo errados.”</p>
+          <div class="by">Rayane France, autora</div>
+        </div>
+        <div class="panel dark" style="padding:18px 22px;">
+          <div class="h3 lil" style="font-size:16pt;">O que mudou na 0.6 por causa disso</div>
+          <p style="color:#ddd8ea;">A luz própria não vem mais de palavra citada: a Luzia lê a sessão e a pessoa confirma (“Sim, é minha”) ou desfaz (“Não é minha”).</p>
+        </div>
       </div>
-      <p class="muted" style="font-size:14pt; margin-top:.35in;">Proposta, não implementada nem testada. A avaliação é qualitativa, e a pessoa escolhe o que leva ao gestor no dossiê.</p>
-      <div class="foot"><span>Rayane, 07/12/2026</span><span>7 / 8</span></div>
+      <div class="foot"><span>piloto técnico: 9 triagens, 07/12/2026, Luzia v0.5.1</span><span class="n">7 / 9</span></div>
     </section>
 <section class="s">
-      <div class="k">sua vez · cerca de 3 minutos, no meu notebook</div>
-      <h1>Escolha um prisma <em>e converta uma centelha</em></h1>
-      <div class="grid" style="grid-template-columns: 1.45fr 1fr; margin-top:.2in; align-items:start;">
-        <ol class="task" style="margin-top:0;">
-          <li><span>No meu Claude Code, digite <code>/luzia:acender</code> e um prisma que você escolher: SQL, C#, JavaScript, Testes e Qualidade…</span></li>
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Visão</span></div>
+      <h1>Na empresa, a Luzia é mão dupla</h1>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px;">
+        <div class="dpanel"><div class="h3 lil">Para o colaborador</div>
+          <p class="q l" style="font-size:17pt;">“A Luzia pode ajudar o colaborador a aprender enquanto usa IA, evitando o débito técnico que surge com o uso massivo dessa tecnologia.”</p></div>
+        <div class="dpanel"><div class="h3 org">Para o gestor</div>
+          <p class="q" style="font-size:17pt;">“Também oferece ao gestor uma visão clara da evolução do projeto e dos colaboradores, permitindo avaliar se o investimento em produtividade está realmente gerando resultados.”</p></div>
+      </div>
+      <div style="margin-top:28px; max-width:1000px;">
+        <p class="q" style="font-size:19pt; border-left-width:5px;">“é estimular o uso de forma funcional e produtiva, de forma que as pessoas usem verdadeiramente ao seu favor e sem a falsa ilusão de poder que a IA traz.”</p>
+        <div class="by">Rayane France, autora</div>
+      </div>
+      <p class="mut" style="margin-top:auto;">Proposta, não implementada nem testada. A pessoa escolhe o que leva ao gestor, pelo dossiê.</p>
+      <div class="foot"><span></span><span class="n">8 / 9</span></div>
+    </section>
+<section class="s">
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Sua vez · 3 minutos</span></div>
+      <h1>Escolha um prisma e converta uma centelha</h1>
+      <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap: 34px; margin-top: 28px; align-items:start;">
+        <ol class="task">
+          <li><span>No meu Claude Code, digite <code>/luzia:acender</code> e um prisma que <b>você</b> escolher (SQL, C#, JavaScript, Testes e Qualidade…).</span></li>
           <li><span>A Luzia acende 3 centelhas. Escolha uma e digite <code>/luzia:converter</code> com o título dela (ou um pedaço).</span></li>
-          <li><span>Responda com as suas palavras. Ela pergunta e avalia; com o seu <b>Sim, é minha</b>, a centelha passa a ser acesa por você.</span></li>
+          <li><span>Responda com as suas palavras. Ela pergunta e avalia de 0 a 4; com o seu “Sim, é minha”, a centelha passa a ser acesa por você.</span></li>
           <li><span>Abra <code>/luzia:painel</code> e veja a centelha acesa por você e a luz própria do prisma.</span></li>
         </ol>
-        <div class="card"><h3 class="org">por que no meu notebook</h3>
-          <p style="font-size:14.5pt; line-height:1.4;">A Luzia não é um app para instalar: é um plugin que vive dentro do Claude Code de quem a usa. Ela usa o modelo dessa sessão e parte de uma triagem feita com os dados da pessoa (currículo, GitHub, commits).</p>
-          <p style="font-size:14.5pt; line-height:1.4; margin-top:.15in;">Por isso você usa o meu Claude Code, no meu perfil, com a triagem já feita.</p>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="dpanel" style="box-shadow: inset 0 0 0 2px var(--lil); background:#2d2547;"><div class="h3 lil">O que observar</div>
+            <p style="font-size:17pt;">A técnica central avaliando a <b>sua</b> resposta, sobre o prisma que <b>você</b> escolheu.</p></div>
+          <div class="dpanel"><div class="h3 org">Por que no meu notebook</div>
+            <p style="color:#ddd8ea; font-size:17pt;">A Luzia é um plugin que vive no Claude Code de quem a usa e parte da triagem da pessoa; por isso você usa o meu, num perfil de demonstração.</p></div>
         </div>
       </div>
-      <div class="foot"><span>se a demo travar: vídeo de reserva no slot demo do painel</span><span>8 / 8</span></div>
+      <div class="foot"><span>se a demo travar: vídeo de reserva</span><span class="n">9 / 9</span></div>
     </section></body></html>

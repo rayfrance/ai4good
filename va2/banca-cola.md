@@ -30,9 +30,11 @@
 | "Onde ficam os dados?" | `flx.md` § 3 | Na máquina da pessoa. Vai ao modelo da sessão só o que o pedido leva. Falta um comando para apagar. |
 | "Por que um plugin e não um app?" | slide 8 | Ela usa o modelo da sessão do Claude Code e parte da triagem feita com os dados da pessoa. |
 | "E na empresa, isso não vira vigilância?" | `docs/handoffs/entregas-finais.md`, visão de futuro | A pessoa escolhe o que leva ao gestor no dossiê. Proposta não testada. |
+| "Como a Luzia sabe que a centelha é minha?" | `docs/specs/2026-12-09-contextos.md` (repositório da Luzia) | Ela lê a sessão com o modelo da própria sessão; só passa a ser sua quando você decidiu ou explicou (confiança ≥ 0,8), mostra o porquê e você desfaz com Não é minha. |
 
 ## antes de abrir a demo (conferido pela IA em 09/12, 03h)
 
 - **Clone e perfil:** o clone `~/luzia-banca-demo` já existe, em `7f8e0fd`. Com o perfil da banca, `diagnostico` e `hoje` rodam (Júnior 3 → Plena, 8%, 25 centelhas, 1057 lm).
 - **Painel da banca:** abriu e mostra só títulos técnicos genéricos (C#, SQL, AppService, Razor, NOLOCK…), sem tickets e sem nome de empresa. Sobram palavras do domínio ("configuração por hospital", "descrição SUS", "lateralidade"). O painel foi fechado depois.
 - **Na hora:** feche o painel dos dados reais e rode `pwsh tools/banca.ps1`.
+- **Na 0.6:** a centelha é chamada pelo título (`/luzia:converter <título>`); o painel abre a sessão pronta por **Abrir no Claude Code**; se perguntarem sobre "luz própria", ela é o total em lm das centelhas acesas por você.

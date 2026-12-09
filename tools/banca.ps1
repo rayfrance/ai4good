@@ -17,8 +17,9 @@ if ($porta) {
 }
 
 $env:LUZIA_PRIVATE = $perfil
+$env:LUZIA_HOME = $perfil  # 0.6: os contextos da banca ficam na cópia; o registro real (~/.luzia/contextos.json) nunca é lido
 # As centelhas pedem "uma consulta deste repositório": numa pasta vazia a conversão não tem o que olhar.
-# A banca trabalha num clone do código público da Luzia (v0.5.1), que tem SQL, Python e arquitetura reais
+# A banca trabalha num clone do código público da Luzia (versão do commit fixado abaixo), que tem SQL, Python e arquitetura reais
 # e nada da empresa. É um clone à parte: o que a banca mudar não toca o seu repositório.
 $pasta = Join-Path $HOME 'luzia-banca-demo'
 if (-not (Test-Path (Join-Path $pasta '.git'))) {
@@ -27,5 +28,5 @@ if (-not (Test-Path (Join-Path $pasta '.git'))) {
     git -C $pasta checkout --quiet 7f8e0fd
 }
 Set-Location $pasta
-Write-Host "Luzia lendo $perfil. Para a banca: /luzia:acender SQL"
+Write-Host "Luzia lendo $perfil. Para a banca: /luzia:acender SQL e depois /luzia:converter <título>"
 claude

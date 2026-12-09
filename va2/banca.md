@@ -8,7 +8,7 @@
 
 **vídeo de reserva:** [preencha: link do vídeo de 1 a 2 min]
 
-**a versão da demo:** Luzia v0.5.1, [github.com/rayfrance/luzia](https://github.com/rayfrance/luzia), no Claude Code do meu notebook, com o modelo da sessão.
+**a versão da demo:** Luzia v0.6.0 (publicada em 09/12, commit `8adf3f1`), [github.com/rayfrance/luzia](https://github.com/rayfrance/luzia), no Claude Code do meu notebook, com o modelo da sessão. Reserva: a v0.5.1 (`7f8e0fd`).
 
 > [!note] Montagem assistida por IA (Claude Code, 07/12/2026), a pedido da autora
 > As frases entre aspas nos slides são trechos de textos que a Rayane já escreveu, com a origem indicada abaixo; cortes estão marcados com […]. Títulos, rótulos e a tarefa do slide 8 são da IA: troque o que não soar como você. A fala é da autora e fica em branco. Nenhum número foi criado aqui: todos vêm das folhas citadas.
@@ -58,9 +58,9 @@
 O nível 5 da rubrica pede que o avaliador use sozinho e veja a técnica central processar **uma entrada que ele escolheu**. Por isso a tarefa começa com o assunto escolhido pela banca:
 
 1. `/luzia:acender <assunto>` → 3 centelhas novas desse assunto;
-2. `/luzia:converter <código>` → a Luzia conduz a conversão;
-3. a pessoa responde; a Luzia avalia e registra;
-4. `/luzia:painel` → onde a luz própria entrou.
+2. `/luzia:converter <título>` (ou um pedaço do título) → a Luzia conduz a conversão; na 0.6, o painel também abre a sessão já pronta, pelo botão **Abrir no Claude Code**;
+3. a pessoa responde; a Luzia avalia de 0 a 4; com 3 ou 4, a pessoa confirma com **Sim, é minha** e a centelha passa a ser acesa por ela (dá para desfazer com **Não é minha**);
+4. `/luzia:painel` → onde a centelha acendeu.
 
 **O perfil da banca (sem dados da empresa):** a banca usa o meu Claude Code, mas a Luzia lê uma cópia do meu perfil, em `~/.luzia-banca`, criada por `python tools/perfil_banca.py --origem ~/.luzia --destino ~/.luzia-banca`. Os meus dados reais (`~/.luzia`) não são lidos nem alterados.
 - **Sai da cópia:** entregas, commits, todas as análises da Luzia, o payload da última triagem, identidades do git, caminhos do repositório e do currículo, repositórios autorizados (assim ela não volta a ler o repositório da empresa), pedidos ao modelo, `runs.jsonl` e `.env`.
@@ -80,6 +80,8 @@ Feito pela IA numa **cópia** de `~/.luzia-banca` (apagada depois), Luzia v0.5.1
 | `registrar 58a4 --nota 3` | "a Luzia confirmou seu entendimento", pede o sim | 0,69 s | não chama |
 | `confirmar 58a4` | +58 lm de luz própria, SQL 25% → 45%, trajetória 8% → 11% | 0,56 s | não chama |
 
+Na 0.6 os mesmos passos usam o título: `/luzia:converter <título>` e o botão **Sim, é minha**; o ensaio cronometrado na 0.6 fica registrado no item de conferência abaixo.
+
 - **Cabe em 3 minutos?** Os comandos somam cerca de 30 s. O resto é a conversa: a Luzia pergunta, a pessoa responde, a Luzia avalia. Na demo, parar depois da primeira resposta se o tempo apertar.
 - **Limite:** o tempo do modelo foi medido com Sonnet num subagente; na quarta, é o modelo da sua sessão do Claude Code, que pode ser mais lento (na triagem com Opus, 141 s em média).
 
@@ -93,7 +95,7 @@ Feito pela IA numa **cópia** de `~/.luzia-banca` (apagada depois), Luzia v0.5.1
 
 1. Claude Code aberto no notebook; digitar `/luzia:acender` com um assunto.
 2. Mostrar as 3 centelhas e converter uma, respondendo com as suas palavras.
-3. Mostrar a avaliação e o registro da luz própria.
-4. Abrir o painel e mostrar onde ela entrou.
+3. Mostrar a avaliação e a centelha acesa por você (botão **Sim, é minha**).
+4. Abrir o painel e mostrar onde ela acendeu.
 
 Gravar sem cortes, sem dados da empresa na tela. Subir num link que abra sem login (YouTube não listado ou Google Drive com "qualquer pessoa com o link").

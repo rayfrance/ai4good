@@ -61,7 +61,12 @@ code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: .88em; back
             letter-spacing: -0.035em; line-height: .95; }
 .cover .tag1 { font-size: 30pt; line-height: 1.18; margin-top: 22px; max-width: 640px; font-weight: 500; }
 .cover .tag2 { font-size: 18pt; margin-top: 22px; color: var(--lil); }
-.cover .star { width: 430px; height: 430px; margin-right: 90px; flex: none; }
+.cover .star { width: 430px; height: 430px; margin-right: 90px; flex: none; position: relative; }
+.cover .star svg { position: relative; filter: drop-shadow(0 0 14px rgba(240,138,60,.45)); }
+.cover .halo { position: absolute; inset: -30%; border-radius: 50%; filter: blur(30px);
+  background: radial-gradient(circle at 38% 50%, rgba(185,162,242,.55) 0, rgba(185,162,242,0) 50%), radial-gradient(circle at 62% 50%, rgba(240,138,60,.5) 0, rgba(240,138,60,0) 50%); }
+.cover .t .lz { color: #f08a3c; text-shadow: 0 0 28px rgba(240,138,60,.75), 0 0 60px rgba(240,138,60,.4); }
+.cover .t .ia { color: #fff; text-shadow: 0 0 24px rgba(255,255,255,.35); }
 .cover .star svg { width: 100%; height: 100%; }
 .cover .who { position: absolute; left: 96px; bottom: 44px; font-size: 16pt; color: var(--mut); }
 
@@ -102,6 +107,30 @@ code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: .88em; back
 .legend .lm { font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 15pt; color: var(--org); width: 34px; height: 34px;
               border-radius: 50%; border: 2px solid var(--org); display: grid; place-items: center; flex: none; }
 
+
+/* arquitetura */
+.arch { flex: 1; display: grid; grid-template-columns: 262px 60px 1fr 60px 236px; align-items: center; padding: 18px 0 6px; }
+.box { border-radius: 18px; padding: 18px 20px; background: var(--ink2); }
+.box .bt { font-size: 20pt; font-weight: 700; line-height: 1.1; }
+.box .bs { font-size: 15pt; color: var(--mut); margin: 2px 0 12px; }
+.box.core { background: #2d2547; box-shadow: inset 0 0 0 2px var(--lil); }
+.mods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mod { background: var(--ink); border-radius: 10px; padding: 7px 12px; font-size: 16pt; line-height: 1.2; }
+.mod b { color: var(--lil); font-weight: 650; }
+.cc .mod b { color: var(--org); }
+.cc .mods { grid-template-columns: 1fr; }
+.arr { position: relative; height: 3px; background: var(--org); margin: 0 10px 0 6px; }
+.arr::after { content: ''; position: absolute; right: -6px; top: -8px; border: 9.5px solid transparent; border-left: 13px solid var(--org); }
+.cyl { position: relative; background: var(--ink2); border-radius: 50% / 34px; padding: 78px 18px 26px; text-align: center;
+       box-shadow: inset 0 0 0 2px #3b3552; }
+.cyl::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 68px; border-radius: 50%;
+       box-shadow: inset 0 0 0 2px #3b3552; background: #2a2638; }
+.cyl .bt { position: relative; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.loop { margin-top: 14px; border: 2px dashed var(--lil); border-radius: 14px; padding: 10px 20px; font-size: 18pt;
+        display: flex; gap: 14px; align-items: center; color: #ddd8ea; }
+.loop code { font-size: 17pt; }
+.loop svg { width: 34px; height: 34px; flex: none; color: var(--lil); }
 /* listas curtas */
 ul.b { list-style: none; margin-top: 12px; }
 ul.b li { position: relative; padding-left: 22px; margin: 10px 0; font-size: 18pt; line-height: 1.28; }
@@ -125,13 +154,13 @@ ol.task li::before { content: counter(t); width: 52px; height: 52px; border-radi
              background: var(--lil); color: var(--ink); font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 18pt; }
 ol.task li:nth-child(even)::before { background: var(--org); }
 </style></head><body><section class="s cover"><div class="l">
-      <div class="t">Luzia</div>
+      <div class="t"><span class="lz">Luz</span><span class="ia">ia</span></div>
       <div class="tag1">a líder técnica de carreira dentro do agente de código</div>
       <div class="tag2">plugin do Claude Code · v0.6.0 · código aberto</div>
     </div>
-    <div class="star"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg></div>
+    <div class="star"><div class="halo"></div><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg></div>
     <div class="who">Rayane France · AI4Good · UFRPE 2026.2 · 09/12/2026</div>
-    <div class="foot"><span></span><span class="n">1 / 8</span></div>
+    <div class="foot"><span></span><span class="n">1 / 9</span></div>
     </section>
 <section class="s light">
       <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>O problema</span></div>
@@ -153,7 +182,7 @@ ol.task li:nth-child(even)::before { background: var(--org); }
       </div>
       <div class="band" style="margin-top:auto;"><span class="ic o" style="margin:0; width:46px; height:46px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
         <span><b class="org">Quem sofre:</b> quem usa agente de código o dia todo</span></div>
-      <div class="foot"><span>Balepur et al., 2026, <i>(Im)Paired Programming</i>, arXiv:2607.26375, Tabela 7 · 54 estudantes, GPT-4.1, p = 0,004</span><span class="n">2 / 8</span></div>
+      <div class="foot"><span>Balepur et al., 2026, <i>(Im)Paired Programming</i>, arXiv:2607.26375, Tabela 7 · 54 estudantes, GPT-4.1, p = 0,004</span><span class="n">2 / 9</span></div>
     </section>
 <section class="s light">
       <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>O que já existe</span></div>
@@ -173,18 +202,18 @@ ol.task li:nth-child(even)::before { background: var(--org); }
         <b>Ideia óbvia deixada de lado:</b> mais um tutor de código
         <span class="org" style="font-weight:700;">&nbsp;→&nbsp;</span> o código muda a cada tarefa; a carreira fica.
       </div>
-      <div class="foot"><span>github.com/MitchTheStonky/pear · Feng, Yun e Wang, CHI 2026, doi:10.1145/3772318.3791642</span><span class="n">3 / 8</span></div>
+      <div class="foot"><span>github.com/MitchTheStonky/pear · Feng, Yun e Wang, CHI 2026, doi:10.1145/3772318.3791642</span><span class="n">3 / 9</span></div>
     </section>
 <section class="s">
       <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Como funciona</span></div>
-      <h1 style="font-size:38pt;">Você explica o porquê: a centelha passa a ser sua</h1>
+      <h1 style="font-size:38pt;">A Luzia guia até a centelha ser sua</h1>
       <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:20px;">
       <div class="diag" style="margin-top:0;">
         <div class="chip a"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 39,25 61,32 39,39 32,61 25,39 3,32 25,25" fill="none" stroke="#b9a2f2" stroke-width="3" stroke-linejoin="round"/></svg><div class="nm">.NET<span class="num">70 lm</span></div><div class="state">acesa pelo agente</div></div>
         <div class="conv">
           <div class="vb">converter</div>
           <div class="line"></div>
-          <div class="how">você explica · nota 0–4<br>“Sim, é minha”</div>
+          <div class="how">o que você já sabe → a Luzia explica, dá dicas, faz praticar<br>você domina<br>a centelha acende</div>
         </div>
         <div class="chip y"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><div class="nm">.NET<span class="num">70 lm</span></div><div class="state">acesa por você</div></div>
       </div>
@@ -198,10 +227,35 @@ ol.task li:nth-child(even)::before { background: var(--org); }
       </div>
       <div class="legend">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><span><b>centelha:</b> um conceito do seu trabalho</span></div>
-        <div><span class="lm">lm</span><span><b>lúmen (lm):</b> quanto vale uma centelha — mais tempo de prática, mais lm</span></div>
+        <div><span class="lm">lm</span><span><b>lúmen (lm):</b> quanto vale a centelha: tipo, tempo e o quanto aproxima da meta</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 17H3z"/></svg><span><b>prisma:</b> uma habilidade da sua meta</span></div>
       </div>
-      <div class="foot"><span>Luzia v0.6.0 · github.com/rayfrance/luzia</span><span class="n">4 / 8</span></div>
+      <div class="foot"><span>Luzia v0.6.0 · github.com/rayfrance/luzia</span><span class="n">4 / 9</span></div>
+    </section>
+<section class="s">
+      <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Por dentro da Luzia</span></div>
+      <h1 style="font-size:38pt;">Roda na sua máquina, com o modelo da sessão</h1>
+      <div class="arch">
+        <div class="box cc"><div class="bt">Claude Code</div><div class="bs">sua sessão</div>
+          <div class="mods"><div class="mod"><b>8</b> comandos /luzia</div><div class="mod"><b>2</b> skills</div>
+            <div class="mod"><b>12</b> hooks</div><div class="mod">statusline</div></div></div>
+        <div class="arr"></div>
+        <div class="box core"><div class="bt">Luzia · Python local</div><div class="bs">~13,8 mil linhas</div>
+          <div class="mods">
+            <div class="mod"><b>contextos</b> isolados</div><div class="mod"><b>hooks</b></div>
+            <div class="mod"><b>leitura</b> da sessão</div><div class="mod"><b>triagem</b></div>
+            <div class="mod"><b>centelhas</b> e lm</div><div class="mod"><b>entregas</b> no git</div>
+          </div></div>
+        <div class="arr"></div>
+        <div class="side">
+          <div class="cyl"><div class="bt" style="font-size:19pt; font-weight:700;">SQLite</div>
+            <div style="font-size:16pt; color:var(--mut); position:relative;">um por contexto</div></div>
+          <div class="box" style="padding:14px 18px; text-align:center;"><div class="bt" style="font-size:18pt;">painel local</div>
+            <div style="font-size:15pt; color:var(--mut);">localhost</div></div>
+        </div>
+      </div>
+      <div class="loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>ler e acender: <code>claude -p</code>, modelo da sessão, sem chave de API</span></div>
+      <div class="foot"><span>Luzia v0.6.0 · github.com/rayfrance/luzia</span><span class="n">5 / 9</span></div>
     </section>
 <section class="s light">
       <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Como foi feito e como repetir</span></div>
@@ -216,7 +270,7 @@ ol.task li:nth-child(even)::before { background: var(--org); }
       </div>
       <div class="term"><span class="mut" style="white-space:nowrap;">Instale:</span>
         <code>/plugin marketplace add rayfrance/luzia</code><code>/plugin install luzia@luzia</code></div>
-      <div class="foot"><span>github.com/rayfrance/luzia · v0.6.0, commit 8adf3f1 · testes e2e com Playwright · tools/medir_luzia.py</span><span class="n">5 / 8</span></div>
+      <div class="foot"><span>github.com/rayfrance/luzia · v0.6.0, commit 8adf3f1 · testes e2e com Playwright · tools/medir_luzia.py</span><span class="n">6 / 9</span></div>
     </section>
 <section class="s light">
       <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Quanto custa</span></div>
@@ -244,7 +298,7 @@ ol.task li:nth-child(even)::before { background: var(--org); }
           </div>
         </div>
       </div>
-      <div class="foot"><span>medição 09/12/2026 · Luzia v0.6.0 (8adf3f1) · tools/medir_luzia.py · 3 repetições · antes = estimativa prévia da versão que chamava o modelo por API</span><span class="n">6 / 8</span></div>
+      <div class="foot"><span>medição 09/12/2026 · Luzia v0.6.0 (8adf3f1) · tools/medir_luzia.py · 3 repetições · antes = estimativa prévia da versão que chamava o modelo por API</span><span class="n">7 / 9</span></div>
     </section>
 <section class="s">
       <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Visão</span></div>
@@ -260,21 +314,21 @@ ol.task li:nth-child(even)::before { background: var(--org); }
         <span class="tag" style="background:var(--ink3); color:var(--org);">Proposta, não implementada</span>
         <span class="by" style="margin:0; padding:0;">citações: Rayane France, autora</span>
       </div>
-      <div class="foot"><span></span><span class="n">7 / 8</span></div>
+      <div class="foot"><span></span><span class="n">8 / 9</span></div>
     </section>
 <section class="s">
       <div class="k"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 25,25 3,32 25,39 32,61" fill="#b9a2f2"/><polygon points="32,3 39,25 61,32 39,39 32,61" fill="#f08a3c"/></svg><span>Sua vez · 3 minutos</span></div>
       <h1>Escolha um prisma e converta uma centelha</h1>
       <div style="flex:1; display:grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items:center; padding:30px 0 10px;">
         <ol class="task">
-          <li><span><code>/luzia:acender</code> + um prisma que você escolher</span></li>
+          <li><span><code>/luzia:acender</code>: ela lista os prismas; escolha um</span></li>
           <li><span>Escolha uma das 3 centelhas: <code>/luzia:converter</code></span></li>
-          <li><span>Explique o porquê e diga “Sim, é minha”</span></li>
+          <li><span>Siga a Luzia: ela guia até você dominar, e a centelha acende</span></li>
           <li><span><code>/luzia:painel</code>: veja a centelha acesa por você</span></li>
         </ol>
         <div class="dpanel" style="box-shadow: inset 0 0 0 2px var(--lil); background:#2d2547;">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="h3 lil">O que observar</div>
-          <p style="margin-top:10px; font-size:21pt;">a Luzia avaliando a <b>sua</b> resposta</p></div>
+          <p style="margin-top:10px; font-size:21pt;">a Luzia guiando <b>você</b> até dominar</p></div>
       </div>
-      <div class="foot"><span>se a demo travar: vídeo de reserva</span><span class="n">8 / 8</span></div>
+      <div class="foot"><span>se a demo travar: vídeo de reserva</span><span class="n">9 / 9</span></div>
     </section></body></html>

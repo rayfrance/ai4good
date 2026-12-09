@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / 'outputs' / 'banca'
 HTML = OUT_DIR / 'deck.html'
 PDF = ROOT / 'outputs' / 'banca_demonstracao.pdf'
-TOTAL = 8
+TOTAL = 9
 
 # Chrome primeiro: com o Edge já aberto, o msedge.exe headless às vezes sai antes de imprimir.
 BROWSERS = [
@@ -120,7 +120,12 @@ code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: .88em; back
             letter-spacing: -0.035em; line-height: .95; }
 .cover .tag1 { font-size: 30pt; line-height: 1.18; margin-top: 22px; max-width: 640px; font-weight: 500; }
 .cover .tag2 { font-size: 18pt; margin-top: 22px; color: var(--lil); }
-.cover .star { width: 430px; height: 430px; margin-right: 90px; flex: none; }
+.cover .star { width: 430px; height: 430px; margin-right: 90px; flex: none; position: relative; }
+.cover .star svg { position: relative; filter: drop-shadow(0 0 14px rgba(240,138,60,.45)); }
+.cover .halo { position: absolute; inset: -30%; border-radius: 50%; filter: blur(30px);
+  background: radial-gradient(circle at 38% 50%, rgba(185,162,242,.55) 0, rgba(185,162,242,0) 50%), radial-gradient(circle at 62% 50%, rgba(240,138,60,.5) 0, rgba(240,138,60,0) 50%); }
+.cover .t .lz { color: #f08a3c; text-shadow: 0 0 28px rgba(240,138,60,.75), 0 0 60px rgba(240,138,60,.4); }
+.cover .t .ia { color: #fff; text-shadow: 0 0 24px rgba(255,255,255,.35); }
 .cover .star svg { width: 100%; height: 100%; }
 .cover .who { position: absolute; left: 96px; bottom: 44px; font-size: 16pt; color: var(--mut); }
 
@@ -161,6 +166,30 @@ code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: .88em; back
 .legend .lm { font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 15pt; color: var(--org); width: 34px; height: 34px;
               border-radius: 50%; border: 2px solid var(--org); display: grid; place-items: center; flex: none; }
 
+
+/* arquitetura */
+.arch { flex: 1; display: grid; grid-template-columns: 262px 60px 1fr 60px 236px; align-items: center; padding: 18px 0 6px; }
+.box { border-radius: 18px; padding: 18px 20px; background: var(--ink2); }
+.box .bt { font-size: 20pt; font-weight: 700; line-height: 1.1; }
+.box .bs { font-size: 15pt; color: var(--mut); margin: 2px 0 12px; }
+.box.core { background: #2d2547; box-shadow: inset 0 0 0 2px var(--lil); }
+.mods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mod { background: var(--ink); border-radius: 10px; padding: 7px 12px; font-size: 16pt; line-height: 1.2; }
+.mod b { color: var(--lil); font-weight: 650; }
+.cc .mod b { color: var(--org); }
+.cc .mods { grid-template-columns: 1fr; }
+.arr { position: relative; height: 3px; background: var(--org); margin: 0 10px 0 6px; }
+.arr::after { content: ''; position: absolute; right: -6px; top: -8px; border: 9.5px solid transparent; border-left: 13px solid var(--org); }
+.cyl { position: relative; background: var(--ink2); border-radius: 50% / 34px; padding: 78px 18px 26px; text-align: center;
+       box-shadow: inset 0 0 0 2px #3b3552; }
+.cyl::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 68px; border-radius: 50%;
+       box-shadow: inset 0 0 0 2px #3b3552; background: #2a2638; }
+.cyl .bt { position: relative; }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.loop { margin-top: 14px; border: 2px dashed var(--lil); border-radius: 14px; padding: 10px 20px; font-size: 18pt;
+        display: flex; gap: 14px; align-items: center; color: #ddd8ea; }
+.loop code { font-size: 17pt; }
+.loop svg { width: 34px; height: 34px; flex: none; color: var(--lil); }
 /* listas curtas */
 ul.b { list-style: none; margin-top: 12px; }
 ul.b li { position: relative; padding-left: 22px; margin: 10px 0; font-size: 18pt; line-height: 1.28; }
@@ -199,11 +228,11 @@ AUTORA = '<div class="by">Rayane France, autora</div>'
 SLIDES = [
     # 1 · capa
     f"""<section class="s cover"><div class="l">
-      <div class="t">Luzia</div>
+      <div class="t"><span class="lz">Luz</span><span class="ia">ia</span></div>
       <div class="tag1">a líder técnica de carreira dentro do agente de código</div>
       <div class="tag2">plugin do Claude Code · v0.6.0 · código aberto</div>
     </div>
-    <div class="star">{STAR}</div>
+    <div class="star"><div class="halo"></div>{STAR}</div>
     <div class="who">Rayane France · AI4Good · UFRPE 2026.2 · 09/12/2026</div>
     {foot('', 1)}
     </section>""",
@@ -257,14 +286,14 @@ SLIDES = [
     # 4 · como funciona
     f"""<section class="s">
       {kick('Como funciona')}
-      <h1 style="font-size:38pt;">Você explica o porquê: a centelha passa a ser sua</h1>
+      <h1 style="font-size:38pt;">A Luzia guia até a centelha ser sua</h1>
       <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:20px;">
       <div class="diag" style="margin-top:0;">
         <div class="chip a">{STAR_DIM}<div class="nm">.NET<span class="num">70 lm</span></div><div class="state">acesa pelo agente</div></div>
         <div class="conv">
           <div class="vb">converter</div>
           <div class="line"></div>
-          <div class="how">você explica · nota 0–4<br>“Sim, é minha”</div>
+          <div class="how">o que você já sabe → a Luzia explica, dá dicas, faz praticar<br>você domina<br>a centelha acende</div>
         </div>
         <div class="chip y">{STAR}<div class="nm">.NET<span class="num">70 lm</span></div><div class="state">acesa por você</div></div>
       </div>
@@ -278,13 +307,40 @@ SLIDES = [
       </div>
       <div class="legend">
         <div>{I_SPARK}<span><b>centelha:</b> um conceito do seu trabalho</span></div>
-        <div><span class="lm">lm</span><span><b>lúmen (lm):</b> quanto vale uma centelha — mais tempo de prática, mais lm</span></div>
+        <div><span class="lm">lm</span><span><b>lúmen (lm):</b> quanto vale a centelha: tipo, tempo e o quanto aproxima da meta</span></div>
         <div>{I_PRISM}<span><b>prisma:</b> uma habilidade da sua meta</span></div>
       </div>
       {foot('Luzia v0.6.0 · github.com/rayfrance/luzia', 4)}
     </section>""",
 
-    # 5 · método
+    # 5 · por dentro
+    f"""<section class="s">
+      {kick('Por dentro da Luzia')}
+      <h1 style="font-size:38pt;">Roda na sua máquina, com o modelo da sessão</h1>
+      <div class="arch">
+        <div class="box cc"><div class="bt">Claude Code</div><div class="bs">sua sessão</div>
+          <div class="mods"><div class="mod"><b>8</b> comandos /luzia</div><div class="mod"><b>2</b> skills</div>
+            <div class="mod"><b>12</b> hooks</div><div class="mod">statusline</div></div></div>
+        <div class="arr"></div>
+        <div class="box core"><div class="bt">Luzia · Python local</div><div class="bs">~13,8 mil linhas</div>
+          <div class="mods">
+            <div class="mod"><b>contextos</b> isolados</div><div class="mod"><b>hooks</b></div>
+            <div class="mod"><b>leitura</b> da sessão</div><div class="mod"><b>triagem</b></div>
+            <div class="mod"><b>centelhas</b> e lm</div><div class="mod"><b>entregas</b> no git</div>
+          </div></div>
+        <div class="arr"></div>
+        <div class="side">
+          <div class="cyl"><div class="bt" style="font-size:19pt; font-weight:700;">SQLite</div>
+            <div style="font-size:16pt; color:var(--mut); position:relative;">um por contexto</div></div>
+          <div class="box" style="padding:14px 18px; text-align:center;"><div class="bt" style="font-size:18pt;">painel local</div>
+            <div style="font-size:15pt; color:var(--mut);">localhost</div></div>
+        </div>
+      </div>
+      <div class="loop">{I_SWAP}<span>ler e acender: <code>claude -p</code>, modelo da sessão, sem chave de API</span></div>
+      {foot('Luzia v0.6.0 · github.com/rayfrance/luzia', 5)}
+    </section>""",
+
+    # 6 · método
     f"""<section class="s light">
       {kick('Como foi feito e como repetir')}
       <h1>Dados da pessoa, na máquina dela,<br>e código aberto</h1>
@@ -298,10 +354,10 @@ SLIDES = [
       </div>
       <div class="term"><span class="mut" style="white-space:nowrap;">Instale:</span>
         <code>/plugin marketplace add rayfrance/luzia</code><code>/plugin install luzia@luzia</code></div>
-      {foot('github.com/rayfrance/luzia · v0.6.0, commit 8adf3f1 · testes e2e com Playwright · tools/medir_luzia.py', 5)}
+      {foot('github.com/rayfrance/luzia · v0.6.0, commit 8adf3f1 · testes e2e com Playwright · tools/medir_luzia.py', 6)}
     </section>""",
 
-    # 6 · custo
+    # 7 · custo
     f"""<section class="s light">
       {kick('Quanto custa')}
       <h1>Leve: roda local.<br>O tempo do modelo é o da sessão.</h1>
@@ -328,10 +384,10 @@ SLIDES = [
           </div>
         </div>
       </div>
-      {foot('medição 09/12/2026 · Luzia v0.6.0 (8adf3f1) · tools/medir_luzia.py · 3 repetições · antes = estimativa prévia da versão que chamava o modelo por API', 6)}
+      {foot('medição 09/12/2026 · Luzia v0.6.0 (8adf3f1) · tools/medir_luzia.py · 3 repetições · antes = estimativa prévia da versão que chamava o modelo por API', 7)}
     </section>""",
 
-    # 7 · visão
+    # 8 · visão
     f"""<section class="s">
       {kick('Visão')}
       <h1>Na empresa, a Luzia é mão dupla</h1>
@@ -346,25 +402,25 @@ SLIDES = [
         <span class="tag" style="background:var(--ink3); color:var(--org);">Proposta, não implementada</span>
         <span class="by" style="margin:0; padding:0;">citações: Rayane France, autora</span>
       </div>
-      {foot('', 7)}
+      {foot('', 8)}
     </section>""",
 
-    # 8 · sua vez
+    # 9 · sua vez
     f"""<section class="s">
       {kick('Sua vez · 3 minutos')}
       <h1>Escolha um prisma e converta uma centelha</h1>
       <div style="flex:1; display:grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items:center; padding:30px 0 10px;">
         <ol class="task">
-          <li><span><code>/luzia:acender</code> + um prisma que você escolher</span></li>
+          <li><span><code>/luzia:acender</code>: ela lista os prismas; escolha um</span></li>
           <li><span>Escolha uma das 3 centelhas: <code>/luzia:converter</code></span></li>
-          <li><span>Explique o porquê e diga “Sim, é minha”</span></li>
+          <li><span>Siga a Luzia: ela guia até você dominar, e a centelha acende</span></li>
           <li><span><code>/luzia:painel</code>: veja a centelha acesa por você</span></li>
         </ol>
         <div class="dpanel" style="box-shadow: inset 0 0 0 2px var(--lil); background:#2d2547;">
           <div class="ic">{I_EYE}</div><div class="h3 lil">O que observar</div>
-          <p style="margin-top:10px; font-size:21pt;">a Luzia avaliando a <b>sua</b> resposta</p></div>
+          <p style="margin-top:10px; font-size:21pt;">a Luzia guiando <b>você</b> até dominar</p></div>
       </div>
-      {foot('se a demo travar: vídeo de reserva', 8)}
+      {foot('se a demo travar: vídeo de reserva', 9)}
     </section>""",
 ]
 

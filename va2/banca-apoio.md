@@ -36,7 +36,7 @@ Os cinco passos, como estavam:
 
 1. **Centelha:** um conceito que apareceu no seu trabalho com o agente; vale N lm. Exemplo: .NET · vale 70 lm · acesa pelo agente.
 2. **Quem acendeu:** a Luzia lê a sessão com o modelo da própria sessão (sem chave de API) e decide se foi o agente ou você.
-3. **Converter:** você explica o porquê; ela pergunta e avalia de 0 a 4. Com 3 ou 4 e o seu “Sim, é minha”, a centelha passa a ser acesa por você. “Não é minha” desfaz.
+3. **Converter:** você explica o porquê; a Luzia guia (explica, dá dicas, faz praticar) até você dominar, e a centelha acende sozinha, acesa por você. “Não é minha” desfaz.
 4. **Luz própria por prisma:** soma em lm rumo ao alvo de cada skill da meta. Exemplo: luz própria 340 lm · refletida 1057 lm · alvo 600 lm.
 5. **Dossiê:** evidências do que é seu, para o líder ou o PDI.
 
@@ -76,7 +76,7 @@ Passos completos:
 
 1. No meu Claude Code, digite `/luzia:acender` e um prisma que você escolher (SQL, C#, JavaScript, Testes e Qualidade…).
 2. A Luzia acende 3 centelhas. Escolha uma e digite `/luzia:converter` com o título dela (ou um pedaço).
-3. Responda com as suas palavras. Ela pergunta e avalia de 0 a 4; com o seu “Sim, é minha”, a centelha passa a ser acesa por você.
+3. Responda com as suas palavras. A Luzia guia até você dominar; quando domina, a centelha acende sozinha, acesa por você.
 4. Abra `/luzia:painel` e veja a centelha acesa por você e a luz própria do prisma.
 
 - O que observar: a técnica central avaliando a sua resposta, sobre o prisma que você escolheu.
@@ -93,4 +93,62 @@ Passos completos:
 - A falha que eu já vi:
   “Com o histórico entre IAs, a Luzia sugeriu DDD 1/5 só porque a minha nota do capítulo 1 estava parada no vault do obsidian que eu pedi para entrar na triagem.”
   “O certo seria partir da minha autoavaliação, e quem sofre sou eu, com um mapa e um plano de estudo errados.”
-- O que mudou na 0.6 por causa disso: a luz própria não vem mais de palavra citada; a Luzia lê a sessão e a pessoa confirma (“Sim, é minha”) ou desfaz (“Não é minha”).
+- O que mudou na 0.6 por causa disso: a luz própria não vem mais de palavra citada; a Luzia lê a sessão e a centelha acende sozinha quando a pessoa domina o conceito e ela pode desfazer (“Não é minha”).
+
+## Detalhamento técnico (para perguntas)
+
+> [!note] Síntese assistida por IA a partir do código da Luzia v0.6.0 (`luzia/hooks/hooks.json`, `lz.py`, `observer.py`, `porteiro.py`), conferida em 09/12/2026. Serve de apoio; a fala é da autora.
+
+**Tamanho:** cerca de 13,8 mil linhas de Python/JS. Código aberto em github.com/rayfrance/luzia.
+
+### Onde vive (plugin do Claude Code)
+
+- **8 comandos:** `/luzia:hoje`, `/luzia:painel`, `/luzia:centelhas`, `/luzia:acender`, `/luzia:converter`, `/luzia:entregas`, `/luzia:dossie`, `/luzia:contexto`.
+- **2 skills:** `luzia-mentor` (a líder técnica no chat: próximos passos, centelhas, dossiê) e `luzia-observador` (como responder aos avisos que os hooks põem no contexto).
+- **12 hooks** e a **statusline** (linha da Luzia no rodapé do Claude Code).
+
+### Núcleo em Python (o `lz.py` despacha)
+
+- **porteiro / contextos:** diz de qual contexto é a pasta (emprego, freela, estudo) e barra o que não é de contexto nenhum; garante o isolamento.
+- **observer:** trata os eventos dos hooks.
+- **leitura:** lê a sessão em segundo plano com `claude -p` isolado, usando o modelo da própria sessão, e decide quem acendeu cada centelha.
+- **agente / pedidos:** pedidos ao modelo da sessão feitos pelo chat (sem chave de API).
+- **jogo:** centelhas, lúmens e luz própria.
+- **triage:** a triagem (currículo, GitHub, commits e o histórico do Claude Code só das pastas do contexto).
+- **entregas:** entregas reais detectadas no git.
+- **cli:** os comandos.
+- **server + painel:** painel em HTML/JS servido localmente (http://localhost).
+
+### Os 12 hooks (todos chamam `lz.py observer`)
+
+| evento | o que faz |
+|:--|:--|
+| SessionStart | mostra o contexto, o título da sessão aberta pelo painel, as boas-vindas e o que retomar |
+| UserPromptSubmit | sinaliza a leitura da sessão, a fila do painel e os avisos |
+| PreToolUse | portão de contextos: decidido só pelo registro de contextos, sem abrir o banco; é o que impede ler pastas de outro contexto |
+| PostToolUse | luz refletida quando o agente aplica um conceito da trajetória (só em código; no Bash, só `git commit`) |
+| PostToolUseFailure | o mesmo erro de Bash/PowerShell duas vezes vira convite a entender a causa |
+| Stop | mostra o cartão da centelha da sessão e dispara a leitura em segundo plano |
+| SubagentStart | enquanto o agente trabalha, sugere tornar sua uma centelha (no máximo a cada 20 min) |
+| TaskCreated | o mesmo convite do SubagentStart |
+| PreCompact | a conversão em andamento sobrevive ao resumo; a leitura final roda antes |
+| SessionEnd | marca o fim da sessão e força a última leitura |
+| CwdChanged | portão de contextos ao trocar de pasta (registro de contextos, sem abrir o banco) |
+| UserPromptExpansion | portão de contextos nos comandos `/luzia:*` (registro de contextos, sem abrir o banco) |
+
+A ação exata de CwdChanged e UserPromptExpansion além do portão de contextos não foi conferida linha a linha.
+
+### Dados
+
+- Um SQLite `luzia.db` **por contexto**, em `~/.luzia/contextos/<id>/`.
+- Tabelas principais: `avanco` (as centelhas), `avanco_evento` (histórico de estados), `lumen`, `prisma`, `trajetoria_versao`, `entrega`, `fila`, `leitura`, `sessao_evento`.
+- Fora do banco: `contextos.json` (registro de pastas por contexto) e `runs.jsonl` (custo das execuções).
+- Nada sai da máquina; o modelo é o da sessão do Claude Code, sem chave de API.
+
+### Fluxo de uma conversão
+
+1. `/luzia:converter <título>` mostra a centelha e o roteiro.
+2. O roteiro vai ao modelo da sessão, que pergunta, dá dicas e avalia de 0 a 4.
+3. A nota é registrada.
+4. Quando a pessoa domina, a centelha acende automaticamente (sem confirmação).
+5. A centelha em `avanco` passa ao estado `propria` (acesa por você) e os lúmens entram em `lumen`, somando na luz própria do prisma.

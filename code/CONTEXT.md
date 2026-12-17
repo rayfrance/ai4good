@@ -10,6 +10,7 @@ Todo o código produzido durante a disciplina:
   (ex: `01-exploracao-dados.ipynb`, `02-treinamento-modelo.ipynb`)
 - **`src/`** — Módulos Python reutilizáveis (funções, classes, utilitários)
 - **`scripts/`** — Scripts standalone para execução direta (pré-processamento, avaliação)
+- **`arena/`** — Subrepositório isolado do experimento multiagente distopia × utopia (`arn·c`, ver `code/arena/CONTEXT.md`)
 - **`data/`** — Dados de entrada (apenas exemplos pequenos; datasets grandes ficam fora do git)
 
 ## Convenções

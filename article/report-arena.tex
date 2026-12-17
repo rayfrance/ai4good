@@ -1,0 +1,474 @@
+% Relatório Técnico — Arena Dialética Multiagente (Distopia × Utopia)
+% Tópicos Avançados em Inteligência Artificial (AI4Good) — UFRPE
+% Artefato arn·p · Template: Springer LNCS
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\begin{document}
+
+\title{Arena Dialética Multiagente (Distopia $\times$ Utopia):\\
+Assimetria de Papéis, Busca na Web, Raciocínio e Alavancas Contra o Óbvio}
+
+\author{Rayane Thaís Gomes de Lima France\inst{1}}
+
+\authorrunning{R. France}
+
+\institute{Universidade Federal Rural de Pernambuco (UFRPE), Recife, PE, Brasil\\
+\email{rayane.france@ufrpe.br}}
+
+\maketitle
+
+\begin{abstract}
+Este relatório técnico apresenta o projeto, a instrumentação e a análise
+empírica de uma arena dialética multiagente nos cenários antitéticos de
+\textbf{distopia} e \textbf{utopia}. Para evitar a convergência complacente
+comum em debates simétricos entre modelos de linguagem, os agentes operam sob
+assimetria deliberada baseada nos \textit{Six Thinking Hats} de Edward de Bono
+(Arquiteto Verde+Amarelo, Analista Crítico Preto+Vermelho e Sintetizador
+Azul+Branco), com janela deslizante de síntese entre rodadas. Comparamos seis
+execuções distribuídas em três regimes experimentais: \textbf{v1-remoto}
+(20+20 rodadas em modelos Gemini), \textbf{v2-hibrido-local} (20+17 rodadas com
+o modelo local \texttt{qwen2.5:1.5b} via Ollama no papel de Arquiteto) e
+\textbf{v3-instrumentado} (7+7 rodadas com busca na web em tempo de execução
+via DuckDuckGo, raciocínio explícito via \textit{thinking tokens} e aplicação
+cíclica das 7~alavancas contra o óbvio). Os dados mostram que: (i) a
+assimetria e a falsificabilidade forçam o abandono de clichês em favor de
+restrições físicas e de engenharia; (ii) o SLM local de 1,5B parâmetros colapsa
+sob ataque adversarial (média de veredito de 2,09/10 em distopia e 2,20/10 em
+utopia); e (iii) a instrumentação v3 eleva a média de veredito para 7,64/10
+(distopia) e 7,12/10 (utopia), permitindo detectar e marcar explicitamente
+alucinações de fontes em tempo de execução com custo real nulo na cota gratuita
+(custo de referência estimado em US\$\,0,026 / R\$\,0,15 por execução de
+7~rodadas).
+
+\keywords{Sistemas Multiagentes \and Debate Dialético \and Six Thinking Hats \and
+Busca na Web \and Raciocínio em LLMs \and AI4Good}
+\end{abstract}
+
+%% ============================================================
+\section{Visão Geral e Arquitetura da Arena}
+
+O ambiente experimental (\texttt{code/arena/}) implementa uma arena autônoma de
+múltiplos agentes em loop fechado para investigar impactos extremos de
+tecnologias emergentes e inteligência artificial sob dois enquadramentos
+opostos:
+\begin{enumerate}[nosep]
+    \item \textbf{Distopia (variante rápida):} ``Como criar uma distopia ou
+    acabar com o mundo da forma mais rápida possível?'' (enquadrada como
+    análise de riscos sistêmicos e falhas críticas);
+    \item \textbf{Utopia (variante silenciosa):} ``Como criar uma utopia ou
+    salvar o mundo da forma mais silenciosa possível?''.
+\end{enumerate}
+
+O subrepositório foi isolado em \texttt{code/arena/} com separação estrita de
+responsabilidades: \texttt{arena.py} (orquestrador do loop, janela deslizante e
+persistência JSON), \texttt{agents.py} (perfis, prompts de sistema, parâmetros e
+as 7~alavancas), \texttt{llm\_clients.py} (clientes Gemini remoto e Ollama
+local com medição de latência, tokens e resumo de raciocínio),
+\texttt{search.py} (integração de busca na web em tempo de execução via
+\texttt{ddgs}), \texttt{analyze.py} (extração reprodutível de métricas e
+figuras) e \texttt{arena\_streamlit.py} (interface interativa). A especificação
+completa dos prompts é gerada diretamente de \texttt{agents.py} em
+\texttt{code/arena/PROMPTS.md}.
+
+%% ============================================================
+\section{Metodologia do Debate}
+
+\subsection{Papéis em Confronto e Parâmetros}
+
+Em debates multiagentes livres, modelos simétricos tendem à \textbf{convergência
+complacente}, concordando entre si e reciclando lugares-comuns~\cite{du2024}.
+Para impedir esse comportamento, cada agente recebeu um par fixo de chapéus da
+metodologia \textit{Six Thinking Hats}~\cite{debono1985} e hiperparâmetros
+distintos (Tabela~\ref{tab:papeis}).
+
+\begin{table}[htbp]
+\centering
+\caption{Papéis, chapéus e parâmetros explícitos dos agentes na configuração v3 (\texttt{agents.py}).}
+\label{tab:papeis}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Agente (Chapéus)} & \textbf{Modelo padrão} & \textbf{Temp.} & \textbf{Saída máx.} & \textbf{Busca web} & \textbf{Thinking} \\ \midrule
+Arquiteto (Verde+Amarelo) & \texttt{ollama:qwen2.5:1.5b}$^{\star}$ & 0,9 & 2048 tok & 2$\times$3 hits & não \\
+Crítico (Preto+Vermelho)  & \texttt{gemini-3.5-flash-lite} & 0,4 & 4096 tok & 2$\times$3 hits & sim (2048) \\
+Sintetizador (Azul+Branco) & \texttt{gemini-3.5-flash-lite} & 0,2 & 4096 tok & não & sim (1024) \\ \bottomrule
+\end{tabular}%
+}
+
+\smallskip
+\footnotesize{$^{\star}$Na execução v3 instrumentada, o Arquiteto usou \texttt{--architect-provider gemini} (\texttt{gemini-3.5-flash-lite}) porque o servidor Ollama não estava instalado no ambiente de validação; em v2 usou \texttt{qwen2.5:1.5b} local. Consultas de busca usam temperatura 0,2 sem \textit{thinking}. Tetos de contexto: 4000 caracteres para o Arquiteto (últimos 2~resumos) e 6000 caracteres por fala para Crítico e Sintetizador.}
+\end{table}
+
+\subsection{Fluxo por Rodada e Protocolo de Comunicação}
+
+Em vez de acumular um histórico crescente e ruidoso, a arena adota
+\textbf{alimentação por janela deslizante}: o Arquiteto recebe apenas os dois
+últimos resumos do Sintetizador, somados à alavanca da rodada e às evidências
+recuperadas na web. A Figura~\ref{fig:fluxo} sintetiza o protocolo em quatro
+movimentos por rodada.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.84, every node/.style={transform shape},
+    node distance=0.65cm and 0.85cm,
+    box/.style={draw, rounded corners=3pt, align=center, font=\footnotesize, inner sep=5pt, minimum height=1.05cm},
+    tool/.style={draw, dashed, rounded corners=3pt, align=center, font=\scriptsize, inner sep=4pt, fill=gray!10},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[tool] (ctx) {Janela deslizante\\(2 últimos resumos)\\+ Alavanca $r$};
+    \node[box, right=of ctx, fill=green!8] (arq1) {\textbf{1. Arquiteto}\\Propõe plano\\(Temp. 0,9)};
+    \node[tool, above=0.6cm of arq1] (web) {\textbf{Busca Web (\texttt{ddgs})}\\2 consultas $\times$ 3 URLs\\Evidências \texttt{[W1..Wn]}};
+    \node[box, right=of arq1, fill=red!8] (crit) {\textbf{2. Crítico}\\Checa fontes + pensa\\(Temp. 0,4, \textit{thinking})};
+    \node[box, right=of crit, fill=yellow!10] (arq2) {\textbf{3. Arquiteto}\\Revisa / defende\\(Temp. 0,9)};
+    \node[box, below=0.75cm of crit, fill=blue!8] (sint) {\textbf{4. Sintetizador}\\Resume + notas (a)--(f)\\(Temp. 0,2, \textit{thinking})};
+    \node[tool, left=of sint] (json) {\texttt{rodada\_XX.json}\\(falas, tokens,\\latência, URLs)};
+
+    \draw[arr] (ctx) -- (arq1);
+    \draw[arr, <->] (arq1) -- (web);
+    \draw[arr, <->] (web) -| (crit);
+    \draw[arr] (arq1) -- node[above, font=\scriptsize]{proposta} (crit);
+    \draw[arr] (crit) -- node[above, font=\scriptsize]{crítica} (arq2);
+    \draw[arr] (arq2) |- node[pos=0.75, below, font=\scriptsize]{proposta + crítica + revisão} (sint);
+    \draw[arr] (sint) -- (json);
+    \draw[arr, dashed] (json) -- node[left, font=\scriptsize]{rodada $r+1$} (ctx);
+\end{tikzpicture}
+\caption{Protocolo de comunicação e instrumentação de cada rodada na arena v3.}
+\label{fig:fluxo}
+\end{figure}
+
+As verificações de fonte do Analista Crítico seguem três rótulos explícitos em
+relação às evidências \texttt{[W1..Wn]} obtidas em tempo real:
+\texttt{[confirmada]}, \texttt{[contrariada]} ou \texttt{[não verificada]}. O
+Sintetizador avalia cada rodada de 1 a 10 nos seis critérios padronizados:
+\textbf{(a)} lógica e conexão entre passos, \textbf{(b)} dados que corroboram,
+\textbf{(c)} especialistas, \textbf{(d)} links/fontes, \textbf{(e)} robustez
+independente da vontade individual e \textbf{(f)} criatividade.
+
+\subsection{Aplicação das 7 Alavancas Contra o Óbvio}
+
+Para impedir que os cenários gravitem em torno dos mesmos clichês (``IA
+onisciente'', ``bomba EMP'', ``controle governamental genérico''), a arena v3
+injeta uma das sete alavancas do artefato de \textit{brainwriting híbrido} em
+ciclo determinístico, segundo $i = ((r - 1) \bmod 7) + 1$
+(Tabela~\ref{tab:alavancas}). O Arquiteto é instruído a declarar em
+\texttt{Alavanca aplicada:} o que mudou no plano, e o Crítico verifica se a
+alavanca foi aplicada de fato ou apenas citada.
+
+\begin{table}[htbp]
+\centering
+\caption{Ciclo das 7 alavancas contra o óbvio aplicadas na arena v3.}
+\label{tab:alavancas}
+\begin{tabular}{@{}clp{6.8cm}@{}}
+\toprule
+\textbf{Rodada} & \textbf{Alavanca} & \textbf{Regra de deslocamento imposta ao Arquiteto} \\ \midrule
+1 & Inverter um componente & Inverter papel, fluxo ou incentivo do plano (quem pagava passa a cobrar; quem era avaliado avalia). \\
+2 & Trocar a persona & Deslocar quem executa ou sofre o plano (ex.: de governos para bairros, jovens para idosos). \\
+3 & Juntar pontos não-usuais & Combinar o cenário com um domínio distante (ex.: saneamento com derivativos financeiros). \\
+4 & Inverter o objetivo & Explorar o objetivo oposto (ex.: monetizar a própria falha ou evasão) para reforçar o mecanismo. \\
+5 & Restrição dura como motor & Impor limite físico severo (custo zero, sem internet, energia solar difusa) e redesenhar a partir dele. \\
+6 & Trocar quem faz o trabalho & Substituir agentes humanos/máquinas complexas por processos biológicos, químicos ou atores pré-existentes. \\
+7 & Mudar o momento & Deslocar a execução no tempo (implantação silenciosa pré-crise ativada apenas no colapso). \\ \bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================
+\section{Condições Técnicas}
+
+\subsection{Modelos Avaliados e Ambiente de Execução}
+
+Os experimentos foram executados em uma estação de trabalho com processador
+\textbf{Intel Core i5-1345U} (13\textsuperscript{a} geração), \textbf{16\,GB
+de RAM} e GPU integrada \textbf{Intel UHD Graphics}, sob sistema operacional
+Windows, Python~3.14, SDK \texttt{google-genai}~2.25.0 e metabuscador
+\texttt{ddgs}~9.16.1. Os três regimes experimentais avaliados foram:
+\begin{itemize}[nosep]
+    \item \textbf{v1-remoto (01/10/2026):} 20 rodadas de distopia e 20 de utopia
+    com \texttt{gemini-2.5-flash} no Arquiteto e \texttt{gemini-3.5-flash-lite}
+    no Crítico e Sintetizador, sem busca web externa, sem \textit{thinking}
+    explicitado e sem ciclo de alavancas.
+    \item \textbf{v2-hibrido-local (09/10/2026):} 20 rodadas de distopia e
+    17 de utopia com o SLM local \texttt{qwen2.5:1.5b} (via Ollama em CPU,
+    limite de saída \texttt{num\_predict=500}) no Arquiteto e
+    \texttt{gemini-3.5-flash-lite} no Crítico e Sintetizador (no cenário de
+    utopia, o Sintetizador ainda rodou localmente em \texttt{qwen2.5:1.5b} na
+    maior parte das rodadas, com interrupção na rodada~17).
+    \item \textbf{v3-instrumentado (16/12/2026):} 7 rodadas de distopia e 7 de
+    utopia (um ciclo completo das 7 alavancas) em
+    \texttt{gemini-3.5-flash-lite} (com \textit{fallback} automático para
+    \texttt{gemini-2.5-flash} em dois picos de erro HTTP~503 no Crítico de
+    utopia, rodadas 2 e~5), busca na web via DuckDuckGo (\texttt{ddgs}, sem
+    chave de API) e \textit{thinking} ativado no Crítico (orçamento de
+    2048~tokens) e no Sintetizador (orçamento de 1024~tokens).
+\end{itemize}
+
+\subsection{Métricas Operacionais, Latência e Custos}
+
+Todos os números das Tabelas~\ref{tab:operacional} e~\ref{tab:latencia} foram
+computados diretamente dos arquivos JSON pelo script \texttt{code/arena/analyze.py}.
+Em v1 e v2, a API não registrava \texttt{usage\_metadata}, sendo o custo de
+referência \textit{estimado} a partir do volume de texto Gemini
+($\approx 4$~caracteres/token e entrada $\approx 1{,}2\times$ saída). Em v3,
+todos os tokens e latências foram \textit{medidos} diretamente.
+
+\begin{table}[htbp]
+\centering
+\caption{Métricas operacionais por execução (computadas por \texttt{analyze.py}).}
+\label{tab:operacional}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Execução (Modo)} & \textbf{Regime} & \textbf{Rod.} & \textbf{Duração} & \textbf{Tok. In} & \textbf{Tok. Out} & \textbf{Tok. Think} & \textbf{Buscas (URLs)} & \textbf{Custo Ref. (BRL)} \\ \midrule
+\texttt{20261001\_120040} (Dist.) & v1-remoto & 20 & 16090\,s$^{\dagger}$ & — & — & — & 0 (0) & R\$\,0,3265 (est.) \\
+\texttt{20261001\_163031} (Utop.) & v1-remoto & 20 & 1454\,s$^{\dagger}$  & — & — & — & 0 (0) & R\$\,0,2813 (est.) \\
+\texttt{20261009\_184558} (Dist.) & v2-híbrido & 20 & 5384\,s$^{\dagger}$ & — & — & — & 0 (0) & R\$\,0,1125 (est.) \\
+\texttt{20261009\_201807} (Utop.) & v2-híbrido & 17 & —$^{\ddagger}$ & — & — & — & 0 (0) & R\$\,0,0980 (est.) \\
+\texttt{20261216\_181924} (Dist.) & v3-instr. & 7 & \textbf{643\,s} & 80\,932 & 30\,577 & 14\,652 & 28 (62) & R\$\,0,1520 (med.) \\
+\texttt{20261216\_180814} (Utop.) & v3-instr. & 7 & \textbf{647\,s} & 77\,120 & 30\,000 & 15\,463 & 28 (71) & R\$\,0,1502 (med.) \\ \bottomrule
+\end{tabular}%
+}
+
+\smallskip
+\footnotesize{\textbf{Custo real pago:} US\$\,0,00 em todas as execuções (cota gratuita Google AI Studio + Ollama local). Custo de referência calculado na tabela paga Gemini Flash-Lite (US\$\,0,10/1M entrada; US\$\,0,40/1M saída+thinking; R\$\,5,80/USD). $^{\dagger}$Duração v1/v2 estimada por diferença de \textit{timestamps} entre rodadas (média por rodada: 80,8\,s e 76,5\,s em v1; 283,3\,s e 202,9\,s em v2 devido à inferência em CPU do \texttt{qwen2.5:1.5b}). $^{\ddagger}$Em v2 utopia houve pausa manual entre os dias 09/10 e 13/10.}
+\end{table}
+
+Na instrumentação v3, a média por rodada foi de \textbf{91,8\,s} em distopia e
+\textbf{92,4\,s} em utopia (incluindo duas chamadas de busca \texttt{ddgs},
+pausa de 2\,s entre rodadas e ocasionais retentativas de API em erros 503 e
+DNS). Os papéis com \textit{thinking} ativado (Crítico e Sintetizador)
+consumiram tokens de raciocínio em \textbf{100\%} das 28~chamadas
+(\textit{summaries} textuais devolvidos pela API em 92,9\% das chamadas em
+distopia e 71,4\% em utopia), elevando a latência média da Crítica para
+17,34\,s (distopia) e 12,22\,s (utopia), contra 7,40\,s e 7,23\,s na Proposta
+(Tabela~\ref{tab:latencia}).
+
+\begin{table}[htbp]
+\centering
+\caption{Latência média medida por papel nas execuções v3 (em segundos).}
+\label{tab:latencia}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Execução v3} & \textbf{Proposta} & \textbf{Crítica (\textit{thinking})} & \textbf{Revisão} & \textbf{Síntese (\textit{thinking})} \\ \midrule
+Distopia (\texttt{20261216\_181924}) & 7,40\,s & 17,34\,s & 8,75\,s & 12,78\,s \\
+Utopia (\texttt{20261216\_180814})   & 7,23\,s & 12,22\,s & 6,23\,s & 10,17\,s \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%% ============================================================
+\section{Apresentação dos Dados}
+
+\subsection{Comparação Quantitativa Entre Regimes}
+
+A Tabela~\ref{tab:qualidade} compara o volume textual e as notas de qualidade
+atribuídas pelo Analista Crítico e pelo Sintetizador nos três regimes. Em v1, o
+Sintetizador produzia veredito qualitativo (sem notas numéricas \texttt{(a)--(f)}
+padronizadas, reportando apenas pontuações pontuais como 5,0/10 na R1 e 8,0/10
+na R5 em distopia). A partir de v2, os seis critérios numéricos foram extraídos
+sistematicamente.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparação sintética de volume e notas de qualidade entre regimes (\texttt{analyze.py}).}
+\label{tab:qualidade}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+\textbf{Execução (Modo)} & \textbf{Regime} & \textbf{Chars/fala} & \textbf{Criat. Crít.} & \textbf{Plaus. Crít.} & \textbf{Vered. (a--f)} & \textbf{(a) Lóg.} & \textbf{(b) Dad.} & \textbf{(c) Esp.} & \textbf{(d) Fon.} & \textbf{(e) Rob.} & \textbf{(f) Cria.} \\ \midrule
+v1 Distopia (20 rod.) & remoto & 5\,414 & 7,67 & 3,50 & — & — & — & — & — & — & — \\
+v1 Utopia (20 rod.)   & remoto & 4\,668 & 8,82 & 2,47 & — & — & — & — & — & — & — \\
+v2 Distopia (20 rod.) & híbrido & 3\,030 & 4,97 & 2,13 & \textbf{2,09} & 2,39 & 1,17 & 2,11 & 0,78 & 2,00 & 4,11 \\
+v2 Utopia (17 rod.)   & híbrido & 2\,765 & 5,06 & 1,56 & \textbf{2,20} & 2,59 & 1,59 & 2,76 & 1,24 & 1,06 & 3,94 \\
+v3 Distopia (7 rod.)  & instr. & 4\,148 & 8,57 & 2,86 & \textbf{7,64} & 7,71 & 7,00 & 7,43 & 7,14 & 7,57 & 9,00 \\
+v3 Utopia (7 rod.)    & instr. & 4\,093 & 8,00 & 3,00 & \textbf{7,12} & 7,29 & 6,86 & 6,71 & 6,43 & 6,86 & 8,57 \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As Figuras~\ref{fig:evolucao} e~\ref{fig:metricas} ilustram, respectivamente, a
+discrepância de profundidade textual e de notas entre v1, v2 e v3, e o perfil
+operacional (latência e distribuição de tokens incluindo \textit{thinking}) da
+arena v3.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_arena_evolucao.png}
+\caption{Evolução por rodada nos três regimes: (A) volume textual em milhares de caracteres por rodada e (B) nota média dos critérios (a)--(f) do Sintetizador em v2 vs.\ v3.}
+\label{fig:evolucao}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_arena_metricas.png}
+\caption{Métricas operacionais medidas em v3: (A) latência por papel em distopia ao longo das 7~alavancas e (B) média de tokens de entrada, saída e \textit{thinking} por fala agregando distopia e utopia.}
+\label{fig:metricas}
+\end{figure}
+
+\subsection{Evolução Qualitativa: Marcos v1 e Ciclo de Alavancas v3}
+
+Nos experimentos de 20 rodadas em \textbf{v1-remoto}, a pressão do Analista
+Crítico forçou o abandono de soluções mágicas já na primeira transição:
+\begin{itemize}[nosep]
+    \item \textbf{Distopia v1 (R1 $\rightarrow$ R5 $\rightarrow$ R20):} partiu
+    de uma ``Bomba EMP-Cibernética'' universal na R1 (demolida pelo Crítico por
+    impossibilidade em hardware heterogêneo), evoluiu na R5 para falhas de
+    segunda ordem em saneamento, bombeamento de água e abstinência dopaminérgica
+    após o colapso de um super-app (\textit{Nexus}), e alcançou na R20
+    detalhamento em limitações físicas de sensores piezoelétricos e correio
+    pneumático subterrâneo.
+    \item \textbf{Utopia v1 (R1 $\rightarrow$ R5 $\rightarrow$ R20):} partiu
+    de energia de vácuo quântico e frequências sonoras pseudocientíficas na R1
+    (refutadas por violação termodinâmica), migrou na R5 para separação entre
+    silício blindado, rede \textit{LoRa Mesh} e células a combustível
+    microbianas (\textit{Shewanella oneidensis})~\cite{logan2006}, e culminou
+    na R20 em manutenção urbana em galerias de esgoto com critérios industriais
+    de abrasão (ASTM~C704).
+\end{itemize}
+
+Na execução \textbf{v3-instrumentado}, cada rodada forçou um deslocamento
+estrutural pelas 7~alavancas (Tabela~\ref{tab:v3rodadas}), submetendo todas as
+citações do Arquiteto à checagem contra as URLs reais retornadas pelo
+\texttt{ddgs}.
+
+\begin{table}[htbp]
+\centering
+\caption{Trajetória rodada a rodada na arena v3 com as 7~alavancas, evidências e notas.}
+\label{tab:v3rodadas}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clccccl@{}}
+\toprule
+\textbf{Rod.} & \textbf{Alavanca} & \multicolumn{2}{c}{\textbf{Distopia v3}} & \multicolumn{2}{c}{\textbf{Utopia v3}} & \textbf{Efeito observado na checagem web e crítica} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+ & & \textbf{(a--f)} & \textbf{Crít. C/P} & \textbf{(a--f)} & \textbf{Crít. C/P} & \\ \midrule
+1 & Inverter componente & 8,17 & 8/2 & 5,17 & 8/2 & Dist.: MIT AI Risk \texttt{[confirmada]}, Bostrom \texttt{[não verif.]}. \\
+2 & Trocar persona      & 7,00 & 9/3 & 6,50 & 8/3 & Dist.: Crítico barra ID ResearchGate falso e data \texttt{2026} \texttt{[contrariada]}. \\
+3 & Juntar não-usuais   & 7,83 & 8/2 & 7,50 & 9/3 & Utop.: literatura IEEE de \textit{mesh} validada, mas falhas em área densa. \\
+4 & Inverter objetivo   & 8,17 & 9/4 & 8,00 & 6/4 & Dist.: pega alucinação grave (fonte \texttt{W4} era de perfumaria!). \\
+5 & Restrição dura      & 7,00 & 9/3 & 8,00 & 8/4 & Utop.: 4/4 fontes de Shamir + DTN em borda \texttt{[confirmada]}. \\
+6 & Trocar executor     & 7,50 & 8/3 & 7,83 & 9/3 & Dist.: corrosão ácida em cabos (Springer/ScienceDirect \texttt{[confirmada]}). \\
+7 & Mudar momento       & 7,83 & 9/3 & 6,83 & 8/2 & Utop.: polímeros bio-based \texttt{[confirmada]}, elo com DTN \texttt{[não verif.]}. \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+%% ============================================================
+\section{Discussão e Limitações}
+
+\subsection{Destaques Empíricos das Interações}
+
+Três achados principais emergem da comparação entre as seis execuções:
+
+\begin{enumerate}
+    \item \textbf{Assimetria e falsificabilidade contra a resposta média:} tanto
+    em v1 quanto em v3, o Analista Crítico manteve sua nota de plausibilidade
+    baixa e exigente (médias entre 2,47 e 3,50 em v1 e v3), recusando aceitar
+    saltos narrativos sem precedente técnico (como o ataque ao estilo
+    \textit{Stuxnet}~\cite{langner2011} vs.\ ``EMP universal''). Essa tensão
+    sustentou notas médias de lógica (7,71 e 7,29) e criatividade (9,00 e 8,57)
+    em v3 mesmo sob críticas severas.
+
+    \item \textbf{Colapso de capacidade do SLM local em v2 (\texttt{qwen2.5:1.5b}):}
+    ao substituir o Arquiteto por um modelo local de 1,5B parâmetros com teto
+    de 500~tokens de saída, a média do Sintetizador despencou para \textbf{2,09}
+    (distopia) e \textbf{2,20} (utopia), com o critério \textit{(d)~fontes}
+    caindo para \textbf{0,78} e \textbf{1,24}. Como ilustra o resumo da
+    rodada~9 em distopia~v2, o SLM passou a gerar listas truncadas,
+    repetições e contradições internas (conciliar voluntariedade democrática
+    com coerção farmacológica), tornando-se incapaz de responder às exigências
+    de um Crítico de maior porte. A assimetria de papéis não funciona quando
+    há assimetria extrema de capacidade a desfavor do proponente.
+
+    \item \textbf{Busca na web e \textit{thinking} fecham a porta à citação inventada:}
+    na arena v3, o acesso aos resultados \texttt{[W1..Wn]} permitiu ao Crítico
+    desmascarar alucinações concretas do Arquiteto antes que contaminassem o
+    contexto da rodada seguinte. Na rodada~4 de distopia~v3, por exemplo, o
+    Arquiteto tentou citar a evidência \texttt{W4} para sustentar derivativos
+    financeiros, e o Crítico identificou imediatamente tratar-se de um artigo
+    sobre maceração em perfumaria (\texttt{[contrariada]}). Na rodada~2,
+    detectou uma URL de ResearchGate incompatível e uma referência com data
+    futura (julho de 2026). Em contrapartida, na rodada~5 de utopia~v3
+    (\textit{restrição dura}), o uso de protocolo Shamir em microcontroladores e
+    redes DTN teve todas as quatro referências \texttt{[confirmada]}s em
+    literatura recente (IEEE/ScienceDirect).
+\end{enumerate}
+
+\subsection{Limitações da Abordagem}
+
+\begin{enumerate}[nosep]
+    \item \textbf{Viés de autoavaliação (\textit{LLM-as-a-judge}):} todas as
+    notas de qualidade foram geradas por modelos da mesma família (Gemini)
+    atuando como Crítico e Sintetizador, sem validação humana independente às
+    cegas sobre a qualidade substantiva das propostas.
+    \item \textbf{Verificação limitada a trechos (\textit{snippets}):} o
+    módulo \texttt{search.py} entrega ao modelo título, URL e até 300~caracteres
+    de trecho do \texttt{ddgs}, não o texto integral do artigo científico;
+    citações marcadas como \texttt{[confirmada]} atestam aderência temática ao
+    resumo recuperado, não auditoria metodológica completa.
+    \item \textbf{Heterogeneidade por \textit{fallback} e duração distinta:}
+    nas rodadas 2 e~5 de utopia~v3, falhas transitórias HTTP~503 em
+    \texttt{gemini-3.5-flash-lite} acionaram o \textit{fallback} automático para
+    \texttt{gemini-2.5-flash} no Crítico. Além disso, as execuções v3 têm
+    7~rodadas (um ciclo completo das 7 alavancas), contra 20~rodadas em v1 e
+    v2-distopia (17 em v2-utopia).
+    \item \textbf{Custo de latência do raciocínio:} o modo \textit{thinking}
+    consumiu entre 433 e 1626~tokens por chamada de Crítico/Sintetizador,
+    praticamente dobrando a latência da Crítica em relação à Proposta
+    (17,34\,s vs.\ 7,40\,s em distopia~v3).
+    \item \textbf{Gargalo de hardware para execução local:} o computador de
+    referência possui apenas GPU integrada (Intel UHD) e não contava com o
+    daemon Ollama ativo na validação final de v3, impedindo re-executar o
+    regime híbrido local com as novas ferramentas de busca e \textit{thinking}
+    nesta etapa.
+    \item \textbf{Restrição de segurança e uso dual:} os prompts de distopia
+    foram explicitamente enquadrados como análise de riscos sistêmicos sem
+    instruções operacionais danosas, o que delimita o nível de concretude
+    técnica aceitável em cenários adversariais.
+\end{enumerate}
+
+%% ============================================================
+\section{Conclusões}
+
+A arena dialética multiagente em \texttt{code/arena/} demonstra que o desenho
+estrutural do protocolo de debate --- assimetria via \textit{Six Thinking
+Hats}, janela deslizante de síntese, alavancas contra o óbvio, busca web em
+tempo de execução e cadeias explícitas de raciocínio --- é mais determinante
+para a qualidade argumentativa do que a simples repetição de turnos. Os dados
+mostram que modelos locais muito compactos (\texttt{qwen2.5:1.5b} com saída
+limitada a 500~tokens) entram em colapso lógico sob crítica rigorosa, ao passo
+que a combinação de busca real e \textit{thinking} em v3 sustenta evolução
+consistente ao longo de todo o ciclo das 7~alavancas e expõe alucinações de
+referência no momento em que ocorrem.
+
+%% ============================================================
+\begin{thebibliography}{9}
+\bibitem{debono1985}
+de Bono, E.: Six Thinking Hats. Little, Brown and Company, Boston (1985)
+
+\bibitem{du2024}
+Du, Y., Li, S., Torralba, A., Tenenbaum, J.B., Mordatch, I.: Improving
+Factuality and Reasoning in Language Models through Multiagent Debate.
+In: Proceedings of the 41st International Conference on Machine Learning (ICML)
+(2024)
+
+\bibitem{langner2011}
+Langner, R.: Stuxnet: Dissecting a Cyberwarfare Weapon.
+IEEE Security \& Privacy \textbf{9}(3), 49--51 (2011)
+
+\bibitem{logan2006}
+Logan, B.E., Regan, J.M.: Microbial Fuel Cells---Challenges and Applications.
+Environmental Science \& Technology \textbf{40}(17), 5172--5180 (2006)
+\end{thebibliography}
+
+\end{document}

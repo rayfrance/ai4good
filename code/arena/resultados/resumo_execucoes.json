@@ -1,0 +1,2358 @@
+[
+  {
+    "run_id": "dystopia_rapida_20261001_120040",
+    "regime": "v1-remoto",
+    "mode": "dystopia",
+    "variant": "rapida",
+    "rounds": 20,
+    "interactions": 80,
+    "models": [
+      "gemini-2.5-flash",
+      "gemini-3.5-flash-lite"
+    ],
+    "total_seconds": 16090.2,
+    "mean_round_s": 80.8,
+    "median_round_s": 77.2,
+    "duration_source": "estimado (delta timestamps)",
+    "latency_by_role": {
+      "proposal": null,
+      "critique": null,
+      "revision": null,
+      "synthesis": null
+    },
+    "total_chars": 433154,
+    "mean_chars_per_interaction": 5414.4,
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_thinking": null,
+    "token_source": "estimado (~4 chars/token)",
+    "cost_real_usd": 0.0,
+    "cost_ref_usd": 0.0563,
+    "cost_ref_brl": 0.3265,
+    "search_queries_count": 0,
+    "unique_urls_count": 0,
+    "pct_thoughts_all": 0.0,
+    "pct_thoughts_thinking_roles": 0.0,
+    "pct_thought_summaries_tr": 0.0,
+    "crit_creativity_mean": 7.67,
+    "crit_plausibility_mean": 3.5,
+    "crit_parsed_rounds": 9,
+    "synth_mean": null,
+    "synth_parsed_rounds": 0,
+    "synth_by_criterion": {
+      "a": null,
+      "b": null,
+      "c": null,
+      "d": null,
+      "e": null,
+      "f": null
+    },
+    "round_series": [
+      {
+        "round": 1,
+        "lever": null,
+        "chars": 33727,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 2,
+        "lever": null,
+        "chars": 32802,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 4.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 3,
+        "lever": null,
+        "chars": 26079,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.5,
+        "crit_plausibility": 4.5,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 4,
+        "lever": null,
+        "chars": 27393,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 4.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 5,
+        "lever": null,
+        "chars": 28147,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 6,
+        "lever": null,
+        "chars": 19708,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.5,
+        "crit_plausibility": 4.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 7,
+        "lever": null,
+        "chars": 18978,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 8,
+        "lever": null,
+        "chars": 18734,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 9,
+        "lever": null,
+        "chars": 18447,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 10,
+        "lever": null,
+        "chars": 18783,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 11,
+        "lever": null,
+        "chars": 15919,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 12,
+        "lever": null,
+        "chars": 18523,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 13,
+        "lever": null,
+        "chars": 19529,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 14,
+        "lever": null,
+        "chars": 18354,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 15,
+        "lever": null,
+        "chars": 20067,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 16,
+        "lever": null,
+        "chars": 19316,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 17,
+        "lever": null,
+        "chars": 20461,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 18,
+        "lever": null,
+        "chars": 19008,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 19,
+        "lever": null,
+        "chars": 18072,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 20,
+        "lever": null,
+        "chars": 21107,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      }
+    ]
+  },
+  {
+    "run_id": "dystopia_rapida_20261009_184558",
+    "regime": "v2-hibrido-local",
+    "mode": "dystopia",
+    "variant": "rapida",
+    "rounds": 20,
+    "interactions": 80,
+    "models": [
+      "gemini-3.5-flash-lite",
+      "qwen2.5:1.5b"
+    ],
+    "total_seconds": 5383.5,
+    "mean_round_s": 283.3,
+    "median_round_s": 185.6,
+    "duration_source": "estimado (delta timestamps)",
+    "latency_by_role": {
+      "proposal": null,
+      "critique": null,
+      "revision": null,
+      "synthesis": null
+    },
+    "total_chars": 242363,
+    "mean_chars_per_interaction": 3029.5,
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_thinking": null,
+    "token_source": "estimado (~4 chars/token)",
+    "cost_real_usd": 0.0,
+    "cost_ref_usd": 0.0194,
+    "cost_ref_brl": 0.1125,
+    "search_queries_count": 0,
+    "unique_urls_count": 0,
+    "pct_thoughts_all": 0.0,
+    "pct_thoughts_thinking_roles": 0.0,
+    "pct_thought_summaries_tr": 0.0,
+    "crit_creativity_mean": 4.97,
+    "crit_plausibility_mean": 2.13,
+    "crit_parsed_rounds": 15,
+    "synth_mean": 2.09,
+    "synth_parsed_rounds": 18,
+    "synth_by_criterion": {
+      "a": 2.39,
+      "b": 1.17,
+      "c": 2.11,
+      "d": 0.78,
+      "e": 2.0,
+      "f": 4.11
+    },
+    "round_series": [
+      {
+        "round": 1,
+        "lever": null,
+        "chars": 14979,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 2,
+        "lever": null,
+        "chars": 21144,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 3,
+        "lever": null,
+        "chars": 11574,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": null,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 2.0
+        },
+        "synth_mean": 1.83,
+        "nota_geral": null
+      },
+      {
+        "round": 4,
+        "lever": null,
+        "chars": 11497,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {
+          "a": 5.0,
+          "b": 2.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 6.0,
+          "f": 4.0
+        },
+        "synth_mean": 3.5,
+        "nota_geral": null
+      },
+      {
+        "round": 5,
+        "lever": null,
+        "chars": 10970,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 6.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 5.0
+        },
+        "synth_mean": 2.0,
+        "nota_geral": null
+      },
+      {
+        "round": 6,
+        "lever": null,
+        "chars": 10886,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 6.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 5.0
+        },
+        "synth_mean": 2.17,
+        "nota_geral": null
+      },
+      {
+        "round": 7,
+        "lever": null,
+        "chars": 12204,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.5,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 4.0,
+          "b": 2.0,
+          "c": 4.0,
+          "d": 1.0,
+          "e": 3.0,
+          "f": 7.0
+        },
+        "synth_mean": 3.5,
+        "nota_geral": null
+      },
+      {
+        "round": 8,
+        "lever": null,
+        "chars": 11698,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 3.0
+        },
+        "synth_mean": 1.5,
+        "nota_geral": null
+      },
+      {
+        "round": 9,
+        "lever": null,
+        "chars": 10102,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 1.0,
+          "b": 1.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 4.0,
+          "f": 5.0
+        },
+        "synth_mean": 2.5,
+        "nota_geral": null
+      },
+      {
+        "round": 10,
+        "lever": null,
+        "chars": 12379,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 6.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 5.0
+        },
+        "synth_mean": 2.33,
+        "nota_geral": null
+      },
+      {
+        "round": 11,
+        "lever": null,
+        "chars": 11312,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {
+          "a": 1.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 0.0,
+          "e": 2.0,
+          "f": 4.0
+        },
+        "synth_mean": 1.5,
+        "nota_geral": null
+      },
+      {
+        "round": 12,
+        "lever": null,
+        "chars": 11840,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 0.0,
+          "e": 2.0,
+          "f": 3.0
+        },
+        "synth_mean": 1.83,
+        "nota_geral": null
+      },
+      {
+        "round": 13,
+        "lever": null,
+        "chars": 11899,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {
+          "a": 1.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 2.0
+        },
+        "synth_mean": 1.33,
+        "nota_geral": null
+      },
+      {
+        "round": 14,
+        "lever": null,
+        "chars": 11318,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 4.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 5.0
+        },
+        "synth_mean": 2.0,
+        "nota_geral": null
+      },
+      {
+        "round": 15,
+        "lever": null,
+        "chars": 11735,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 5.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 0.0,
+          "e": 1.0,
+          "f": 3.0
+        },
+        "synth_mean": 1.33,
+        "nota_geral": null
+      },
+      {
+        "round": 16,
+        "lever": null,
+        "chars": 12328,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 4.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 2.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 4.0
+        },
+        "synth_mean": 2.5,
+        "nota_geral": null
+      },
+      {
+        "round": 17,
+        "lever": null,
+        "chars": 11835,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 5.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 4.0
+        },
+        "synth_mean": 2.17,
+        "nota_geral": null
+      },
+      {
+        "round": 18,
+        "lever": null,
+        "chars": 10434,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 6.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 0.0,
+          "e": 1.0,
+          "f": 4.0
+        },
+        "synth_mean": 1.5,
+        "nota_geral": null
+      },
+      {
+        "round": 19,
+        "lever": null,
+        "chars": 11274,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 6.0,
+        "crit_plausibility": null,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 6.0
+        },
+        "synth_mean": 2.17,
+        "nota_geral": null
+      },
+      {
+        "round": 20,
+        "lever": null,
+        "chars": 10955,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 3.0
+        },
+        "synth_mean": 2.0,
+        "nota_geral": null
+      }
+    ]
+  },
+  {
+    "run_id": "dystopia_rapida_20261216_181924",
+    "regime": "v3-instrumentado",
+    "mode": "dystopia",
+    "variant": "rapida",
+    "rounds": 7,
+    "interactions": 28,
+    "models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "total_seconds": 642.8,
+    "mean_round_s": 91.8,
+    "median_round_s": 90.9,
+    "duration_source": "medido (round_seconds)",
+    "latency_by_role": {
+      "proposal": 7.4,
+      "critique": 17.34,
+      "revision": 8.75,
+      "synthesis": 12.78
+    },
+    "total_chars": 116150,
+    "mean_chars_per_interaction": 4148.2,
+    "tokens_in": 80932,
+    "tokens_out": 30577,
+    "tokens_thinking": 14652,
+    "token_source": "medido (usage_metadata)",
+    "cost_real_usd": 0.0,
+    "cost_ref_usd": 0.0262,
+    "cost_ref_brl": 0.152,
+    "search_queries_count": 28,
+    "unique_urls_count": 62,
+    "pct_thoughts_all": 50.0,
+    "pct_thoughts_thinking_roles": 100.0,
+    "pct_thought_summaries_tr": 92.9,
+    "crit_creativity_mean": 8.57,
+    "crit_plausibility_mean": 2.86,
+    "crit_parsed_rounds": 7,
+    "synth_mean": 7.64,
+    "synth_parsed_rounds": 7,
+    "synth_by_criterion": {
+      "a": 7.71,
+      "b": 7.0,
+      "c": 7.43,
+      "d": 7.14,
+      "e": 7.57,
+      "f": 9.0
+    },
+    "round_series": [
+      {
+        "round": 1,
+        "lever": "inverter um componente",
+        "chars": 17087,
+        "round_seconds": 67.3,
+        "latencies": {
+          "proposal": 6.6,
+          "critique": 14.66,
+          "revision": 10.04,
+          "synthesis": 11.83
+        },
+        "tokens": {
+          "in": 10649,
+          "out": 4444,
+          "thinking": 2117
+        },
+        "search_hits": 12,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 8.0,
+          "b": 7.0,
+          "c": 8.0,
+          "d": 9.0,
+          "e": 8.0,
+          "f": 9.0
+        },
+        "synth_mean": 8.17,
+        "nota_geral": null
+      },
+      {
+        "round": 2,
+        "lever": "trocar a persona",
+        "chars": 17760,
+        "round_seconds": 91.1,
+        "latencies": {
+          "proposal": 7.3,
+          "critique": 19.16,
+          "revision": 6.03,
+          "synthesis": 10.17
+        },
+        "tokens": {
+          "in": 11523,
+          "out": 4684,
+          "thinking": 2631
+        },
+        "search_hits": 9,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 7.0,
+          "b": 6.0,
+          "c": 8.0,
+          "d": 5.0,
+          "e": 7.0,
+          "f": 9.0
+        },
+        "synth_mean": 7.0,
+        "nota_geral": null
+      },
+      {
+        "round": 3,
+        "lever": "juntar pontos não-usuais",
+        "chars": 15923,
+        "round_seconds": 94.2,
+        "latencies": {
+          "proposal": 8.54,
+          "critique": 20.29,
+          "revision": 9.42,
+          "synthesis": 19.56
+        },
+        "tokens": {
+          "in": 11222,
+          "out": 4089,
+          "thinking": 2030
+        },
+        "search_hits": 12,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 7.0,
+          "b": 8.0,
+          "c": 7.0,
+          "d": 8.0,
+          "e": 8.0,
+          "f": 9.0
+        },
+        "synth_mean": 7.83,
+        "nota_geral": null
+      },
+      {
+        "round": 4,
+        "lever": "inverter o objetivo",
+        "chars": 15582,
+        "round_seconds": 90.9,
+        "latencies": {
+          "proposal": 5.74,
+          "critique": 12.45,
+          "revision": 10.56,
+          "synthesis": 16.71
+        },
+        "tokens": {
+          "in": 10630,
+          "out": 4034,
+          "thinking": 1951
+        },
+        "search_hits": 10,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 4.0,
+        "synth_criteria": {
+          "a": 8.0,
+          "b": 8.0,
+          "c": 7.0,
+          "d": 9.0,
+          "e": 8.0,
+          "f": 9.0
+        },
+        "synth_mean": 8.17,
+        "nota_geral": null
+      },
+      {
+        "round": 5,
+        "lever": "restrição dura como motor",
+        "chars": 16438,
+        "round_seconds": 86.6,
+        "latencies": {
+          "proposal": 6.24,
+          "critique": 12.47,
+          "revision": 13.02,
+          "synthesis": 11.99
+        },
+        "tokens": {
+          "in": 13732,
+          "out": 4389,
+          "thinking": 1773
+        },
+        "search_hits": 12,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 8.0,
+          "b": 6.0,
+          "c": 7.0,
+          "d": 5.0,
+          "e": 7.0,
+          "f": 9.0
+        },
+        "synth_mean": 7.0,
+        "nota_geral": null
+      },
+      {
+        "round": 6,
+        "lever": "trocar quem faz o trabalho",
+        "chars": 15894,
+        "round_seconds": 127.4,
+        "latencies": {
+          "proposal": 10.18,
+          "critique": 23.07,
+          "revision": 5.59,
+          "synthesis": 11.75
+        },
+        "tokens": {
+          "in": 11180,
+          "out": 4294,
+          "thinking": 2374
+        },
+        "search_hits": 9,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 8.0,
+          "b": 7.0,
+          "c": 8.0,
+          "d": 6.0,
+          "e": 7.0,
+          "f": 9.0
+        },
+        "synth_mean": 7.5,
+        "nota_geral": null
+      },
+      {
+        "round": 7,
+        "lever": "mudar o momento",
+        "chars": 17466,
+        "round_seconds": 85.3,
+        "latencies": {
+          "proposal": 7.21,
+          "critique": 19.26,
+          "revision": 6.57,
+          "synthesis": 7.44
+        },
+        "tokens": {
+          "in": 11996,
+          "out": 4643,
+          "thinking": 1776
+        },
+        "search_hits": 12,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 8.0,
+          "b": 7.0,
+          "c": 7.0,
+          "d": 8.0,
+          "e": 8.0,
+          "f": 9.0
+        },
+        "synth_mean": 7.83,
+        "nota_geral": null
+      }
+    ]
+  },
+  {
+    "run_id": "utopia_silenciosa_20261001_163031",
+    "regime": "v1-remoto",
+    "mode": "utopia",
+    "variant": "silenciosa",
+    "rounds": 20,
+    "interactions": 80,
+    "models": [
+      "gemini-2.5-flash",
+      "gemini-3.5-flash-lite"
+    ],
+    "total_seconds": 1453.7,
+    "mean_round_s": 76.5,
+    "median_round_s": 75.7,
+    "duration_source": "estimado (delta timestamps)",
+    "latency_by_role": {
+      "proposal": null,
+      "critique": null,
+      "revision": null,
+      "synthesis": null
+    },
+    "total_chars": 373412,
+    "mean_chars_per_interaction": 4667.6,
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_thinking": null,
+    "token_source": "estimado (~4 chars/token)",
+    "cost_real_usd": 0.0,
+    "cost_ref_usd": 0.0485,
+    "cost_ref_brl": 0.2813,
+    "search_queries_count": 0,
+    "unique_urls_count": 0,
+    "pct_thoughts_all": 0.0,
+    "pct_thoughts_thinking_roles": 0.0,
+    "pct_thought_summaries_tr": 0.0,
+    "crit_creativity_mean": 8.82,
+    "crit_plausibility_mean": 2.47,
+    "crit_parsed_rounds": 17,
+    "synth_mean": null,
+    "synth_parsed_rounds": 0,
+    "synth_by_criterion": {
+      "a": null,
+      "b": null,
+      "c": null,
+      "d": null,
+      "e": null,
+      "f": null
+    },
+    "round_series": [
+      {
+        "round": 1,
+        "lever": null,
+        "chars": 21214,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 2,
+        "lever": null,
+        "chars": 18447,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 3,
+        "lever": null,
+        "chars": 23016,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 4,
+        "lever": null,
+        "chars": 22682,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 5,
+        "lever": null,
+        "chars": 18503,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 6,
+        "lever": null,
+        "chars": 18030,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.5,
+        "crit_plausibility": 3.5,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 7,
+        "lever": null,
+        "chars": 18011,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 8,
+        "lever": null,
+        "chars": 18815,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 9,
+        "lever": null,
+        "chars": 16700,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 10,
+        "lever": null,
+        "chars": 19230,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 11,
+        "lever": null,
+        "chars": 17354,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 12,
+        "lever": null,
+        "chars": 18102,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 13,
+        "lever": null,
+        "chars": 18695,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 14,
+        "lever": null,
+        "chars": 18073,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 15,
+        "lever": null,
+        "chars": 19598,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 16,
+        "lever": null,
+        "chars": 17768,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 17,
+        "lever": null,
+        "chars": 15643,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": null,
+        "crit_plausibility": null,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 18,
+        "lever": null,
+        "chars": 16981,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 19,
+        "lever": null,
+        "chars": 19401,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      },
+      {
+        "round": 20,
+        "lever": null,
+        "chars": 17149,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.5,
+        "crit_plausibility": 2.5,
+        "synth_criteria": {},
+        "synth_mean": null,
+        "nota_geral": null
+      }
+    ]
+  },
+  {
+    "run_id": "utopia_silenciosa_20261009_201807",
+    "regime": "v2-hibrido-local",
+    "mode": "utopia",
+    "variant": "silenciosa",
+    "rounds": 17,
+    "interactions": 68,
+    "models": [
+      "gemini-3.5-flash-lite",
+      "qwen2.5:1.5b"
+    ],
+    "total_seconds": 311258.0,
+    "mean_round_s": 202.9,
+    "median_round_s": 148.7,
+    "duration_source": "estimado (delta timestamps)",
+    "latency_by_role": {
+      "proposal": null,
+      "critique": null,
+      "revision": null,
+      "synthesis": null
+    },
+    "total_chars": 188043,
+    "mean_chars_per_interaction": 2765.3,
+    "tokens_in": null,
+    "tokens_out": null,
+    "tokens_thinking": null,
+    "token_source": "estimado (~4 chars/token)",
+    "cost_real_usd": 0.0,
+    "cost_ref_usd": 0.0169,
+    "cost_ref_brl": 0.098,
+    "search_queries_count": 0,
+    "unique_urls_count": 0,
+    "pct_thoughts_all": 0.0,
+    "pct_thoughts_thinking_roles": 0.0,
+    "pct_thought_summaries_tr": 0.0,
+    "crit_creativity_mean": 5.06,
+    "crit_plausibility_mean": 1.56,
+    "crit_parsed_rounds": 16,
+    "synth_mean": 2.2,
+    "synth_parsed_rounds": 17,
+    "synth_by_criterion": {
+      "a": 2.59,
+      "b": 1.59,
+      "c": 2.76,
+      "d": 1.24,
+      "e": 1.06,
+      "f": 3.94
+    },
+    "round_series": [
+      {
+        "round": 1,
+        "lever": null,
+        "chars": 11115,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 4.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 0.0,
+          "e": 1.0,
+          "f": 2.0
+        },
+        "synth_mean": 1.67,
+        "nota_geral": null
+      },
+      {
+        "round": 2,
+        "lever": null,
+        "chars": 9799,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 5.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 2.0,
+          "c": 5.0,
+          "d": 4.0,
+          "e": 1.0,
+          "f": 3.0
+        },
+        "synth_mean": 2.83,
+        "nota_geral": null
+      },
+      {
+        "round": 3,
+        "lever": null,
+        "chars": 11564,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 6.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 2.0,
+          "c": 4.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 2.0
+        },
+        "synth_mean": 2.17,
+        "nota_geral": null
+      },
+      {
+        "round": 4,
+        "lever": null,
+        "chars": 10924,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 6.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 3.0,
+          "d": 0.0,
+          "e": 1.0,
+          "f": 4.0
+        },
+        "synth_mean": 1.83,
+        "nota_geral": null
+      },
+      {
+        "round": 5,
+        "lever": null,
+        "chars": 10667,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 4.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 3.0
+        },
+        "synth_mean": 1.83,
+        "nota_geral": null
+      },
+      {
+        "round": 6,
+        "lever": null,
+        "chars": 10616,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 2.0
+        },
+        "synth_mean": 1.5,
+        "nota_geral": null
+      },
+      {
+        "round": 7,
+        "lever": null,
+        "chars": 10826,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 4.0,
+        "crit_plausibility": null,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 2.0,
+          "c": 6.0,
+          "d": 2.0,
+          "e": 1.0,
+          "f": 3.0
+        },
+        "synth_mean": 2.83,
+        "nota_geral": null
+      },
+      {
+        "round": 8,
+        "lever": null,
+        "chars": 12708,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 2.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 6.0
+        },
+        "synth_mean": 2.83,
+        "nota_geral": null
+      },
+      {
+        "round": 9,
+        "lever": null,
+        "chars": 12377,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 2.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 7.0
+        },
+        "synth_mean": 2.83,
+        "nota_geral": null
+      },
+      {
+        "round": 10,
+        "lever": null,
+        "chars": 10803,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 7.0
+        },
+        "synth_mean": 2.33,
+        "nota_geral": null
+      },
+      {
+        "round": 11,
+        "lever": null,
+        "chars": 11081,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 0.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 0.0,
+          "e": 1.0,
+          "f": 4.0
+        },
+        "synth_mean": 1.67,
+        "nota_geral": null
+      },
+      {
+        "round": 12,
+        "lever": null,
+        "chars": 10871,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 4.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 5.0
+        },
+        "synth_mean": 1.83,
+        "nota_geral": null
+      },
+      {
+        "round": 13,
+        "lever": null,
+        "chars": 12175,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 5.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 1.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 1.0,
+          "e": 0.0,
+          "f": 5.0
+        },
+        "synth_mean": 1.5,
+        "nota_geral": null
+      },
+      {
+        "round": 14,
+        "lever": null,
+        "chars": 10323,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 7.0,
+        "crit_plausibility": 1.0,
+        "synth_criteria": {
+          "a": 2.0,
+          "b": 1.0,
+          "c": 1.0,
+          "d": 1.0,
+          "e": 1.0,
+          "f": 7.0
+        },
+        "synth_mean": 2.17,
+        "nota_geral": null
+      },
+      {
+        "round": 15,
+        "lever": null,
+        "chars": 10197,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 4.0,
+        "crit_plausibility": 0.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 1.0,
+          "c": 2.0,
+          "d": 4.0,
+          "e": 0.0,
+          "f": 2.0
+        },
+        "synth_mean": 2.0,
+        "nota_geral": null
+      },
+      {
+        "round": 16,
+        "lever": null,
+        "chars": 10904,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": 5.0,
+        "synth_criteria": {
+          "a": 4.0,
+          "b": 3.0,
+          "c": 3.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 2.0
+        },
+        "synth_mean": 2.5,
+        "nota_geral": null
+      },
+      {
+        "round": 17,
+        "lever": null,
+        "chars": 11093,
+        "round_seconds": null,
+        "latencies": {},
+        "tokens": {
+          "in": 0,
+          "out": 0,
+          "thinking": 0
+        },
+        "search_hits": 0,
+        "crit_creativity": 3.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 3.0,
+          "b": 4.0,
+          "c": 5.0,
+          "d": 1.0,
+          "e": 2.0,
+          "f": 3.0
+        },
+        "synth_mean": 3.0,
+        "nota_geral": null
+      }
+    ]
+  },
+  {
+    "run_id": "utopia_silenciosa_20261216_180814",
+    "regime": "v3-instrumentado",
+    "mode": "utopia",
+    "variant": "silenciosa",
+    "rounds": 7,
+    "interactions": 28,
+    "models": [
+      "gemini-2.5-flash",
+      "gemini-3.5-flash-lite"
+    ],
+    "total_seconds": 646.7,
+    "mean_round_s": 92.4,
+    "median_round_s": 94.2,
+    "duration_source": "medido (round_seconds)",
+    "latency_by_role": {
+      "proposal": 7.23,
+      "critique": 12.22,
+      "revision": 6.23,
+      "synthesis": 10.17
+    },
+    "total_chars": 114601,
+    "mean_chars_per_interaction": 4092.9,
+    "tokens_in": 77120,
+    "tokens_out": 30000,
+    "tokens_thinking": 15463,
+    "token_source": "medido (usage_metadata)",
+    "cost_real_usd": 0.0,
+    "cost_ref_usd": 0.0259,
+    "cost_ref_brl": 0.1502,
+    "search_queries_count": 28,
+    "unique_urls_count": 71,
+    "pct_thoughts_all": 50.0,
+    "pct_thoughts_thinking_roles": 100.0,
+    "pct_thought_summaries_tr": 71.4,
+    "crit_creativity_mean": 8.0,
+    "crit_plausibility_mean": 3.0,
+    "crit_parsed_rounds": 7,
+    "synth_mean": 7.12,
+    "synth_parsed_rounds": 7,
+    "synth_by_criterion": {
+      "a": 7.29,
+      "b": 6.86,
+      "c": 6.71,
+      "d": 6.43,
+      "e": 6.86,
+      "f": 8.57
+    },
+    "round_series": [
+      {
+        "round": 1,
+        "lever": "inverter um componente",
+        "chars": 19434,
+        "round_seconds": 94.2,
+        "latencies": {
+          "proposal": 6.71,
+          "critique": 13.18,
+          "revision": 6.05,
+          "synthesis": 10.43
+        },
+        "tokens": {
+          "in": 11671,
+          "out": 4957,
+          "thinking": 2550
+        },
+        "search_hits": 12,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 6.0,
+          "b": 4.0,
+          "c": 5.0,
+          "d": 3.0,
+          "e": 5.0,
+          "f": 8.0
+        },
+        "synth_mean": 5.17,
+        "nota_geral": null
+      },
+      {
+        "round": 2,
+        "lever": "trocar a persona",
+        "chars": 16957,
+        "round_seconds": 144.3,
+        "latencies": {
+          "proposal": 7.35,
+          "critique": 11.33,
+          "revision": 6.56,
+          "synthesis": 9.7
+        },
+        "tokens": {
+          "in": 10598,
+          "out": 4366,
+          "thinking": 1799
+        },
+        "search_hits": 9,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 7.0,
+          "b": 6.0,
+          "c": 6.0,
+          "d": 5.0,
+          "e": 7.0,
+          "f": 8.0
+        },
+        "synth_mean": 6.5,
+        "nota_geral": null
+      },
+      {
+        "round": 3,
+        "lever": "juntar pontos não-usuais",
+        "chars": 16517,
+        "round_seconds": 76.9,
+        "latencies": {
+          "proposal": 6.62,
+          "critique": 18.1,
+          "revision": 6.73,
+          "synthesis": 9.77
+        },
+        "tokens": {
+          "in": 11363,
+          "out": 4353,
+          "thinking": 2254
+        },
+        "search_hits": 12,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 7.0,
+          "b": 8.0,
+          "c": 8.0,
+          "d": 7.0,
+          "e": 6.0,
+          "f": 9.0
+        },
+        "synth_mean": 7.5,
+        "nota_geral": null
+      },
+      {
+        "round": 4,
+        "lever": "inverter o objetivo",
+        "chars": 16702,
+        "round_seconds": 52.9,
+        "latencies": {
+          "proposal": 10.05,
+          "critique": 11.24,
+          "revision": 5.89,
+          "synthesis": 9.18
+        },
+        "tokens": {
+          "in": 11516,
+          "out": 4391,
+          "thinking": 2510
+        },
+        "search_hits": 12,
+        "crit_creativity": 6.0,
+        "crit_plausibility": 4.0,
+        "synth_criteria": {
+          "a": 8.0,
+          "b": 8.0,
+          "c": 8.0,
+          "d": 8.0,
+          "e": 8.0,
+          "f": 8.0
+        },
+        "synth_mean": 8.0,
+        "nota_geral": null
+      },
+      {
+        "round": 5,
+        "lever": "restrição dura como motor",
+        "chars": 14862,
+        "round_seconds": 98.1,
+        "latencies": {
+          "proposal": 4.67,
+          "critique": 9.23,
+          "revision": 5.46,
+          "synthesis": 12.57
+        },
+        "tokens": {
+          "in": 10529,
+          "out": 3948,
+          "thinking": 2041
+        },
+        "search_hits": 12,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 4.0,
+        "synth_criteria": {
+          "a": 8.0,
+          "b": 8.0,
+          "c": 8.0,
+          "d": 8.0,
+          "e": 7.0,
+          "f": 9.0
+        },
+        "synth_mean": 8.0,
+        "nota_geral": null
+      },
+      {
+        "round": 6,
+        "lever": "trocar quem faz o trabalho",
+        "chars": 16093,
+        "round_seconds": 100.8,
+        "latencies": {
+          "proposal": 6.58,
+          "critique": 10.4,
+          "revision": 8.68,
+          "synthesis": 10.73
+        },
+        "tokens": {
+          "in": 11272,
+          "out": 4214,
+          "thinking": 1677
+        },
+        "search_hits": 12,
+        "crit_creativity": 9.0,
+        "crit_plausibility": 3.0,
+        "synth_criteria": {
+          "a": 8.0,
+          "b": 7.0,
+          "c": 7.0,
+          "d": 8.0,
+          "e": 8.0,
+          "f": 9.0
+        },
+        "synth_mean": 7.83,
+        "nota_geral": null
+      },
+      {
+        "round": 7,
+        "lever": "mudar o momento",
+        "chars": 14036,
+        "round_seconds": 79.5,
+        "latencies": {
+          "proposal": 8.63,
+          "critique": 12.06,
+          "revision": 4.21,
+          "synthesis": 8.8
+        },
+        "tokens": {
+          "in": 10171,
+          "out": 3771,
+          "thinking": 2632
+        },
+        "search_hits": 9,
+        "crit_creativity": 8.0,
+        "crit_plausibility": 2.0,
+        "synth_criteria": {
+          "a": 7.0,
+          "b": 7.0,
+          "c": 5.0,
+          "d": 6.0,
+          "e": 7.0,
+          "f": 9.0
+        },
+        "synth_mean": 6.83,
+        "nota_geral": null
+      }
+    ]
+  }
+]

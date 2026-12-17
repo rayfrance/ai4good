@@ -66,10 +66,13 @@ _minted*/
 !.vscode/extensions.json.example
 
 # ── Outputs gerados ───────────────────────────────────────────────────────────
-outputs/
+outputs/*
 *.pdf
-# Exceto o PDF final do artigo publicado
+# Exceto o PDF final do artigo publicado e relatórios de experimentos
 !article/final/*.pdf
+!outputs/RELATORIO_EXPERIMENTO_DISTOPIA_UTOPIA.md
+!outputs/apresentacao_distopia_utopia_conteudo.md
+!outputs/apresentacao_distopia_utopia.html
 
 # ── Sistema operacional ────────────────────────────────────────────────────────
 .DS_Store

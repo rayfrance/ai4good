@@ -264,9 +264,9 @@ O subagente `cmp_axes_blind_six` recebeu apenas descrições e fontes dos seis t
 
 **Checagem factual assistida do rascunho (sem reformular o texto autoral):** [Feng, § 4.2.3 e §§ 5.3–5.4](https://arxiv.org/html/2602.00496v2) descreve relatos e receios sobre oportunidades de prática, sem demonstrar perda causal de habilidades; [Chen, §§ 3.5 e 4.2](https://arxiv.org/html/2507.08149v2) usa compreensão autorrelatada, sem teste objetivo de aprendizagem. [(Im)Paired Programming, §§ 3.2, 4.1 e 8](https://arxiv.org/html/2607.26375v1), preprint presente no catálogo, encontra menor compreensão imediata em uma das configurações comparadas com 54 estudantes. Nenhum dos três demonstra erosão cognitiva longitudinal ou permite generalizar perda de habilidades a todos os profissionais; no terceiro, a extensão ainda permite chatbot. A hipótese motivadora precisa ser distinguida desses resultados delimitados.
 
-**a frase:** **[provisória · redação assistida por IA, solicitada pela autora]** O Mentor no fluxo identifica oportunidades de desenvolvimento no trabalho com IA agêntica e propõe exercícios, revisões e questionamentos curtos ligados ao projeto, combinando prática ativa e devolutivas visuais para apoiar o domínio do profissional sobre o que produz e o aprimoramento de habilidades para sua carreira.
+**a frase:** A luzia é uma guia observadora de carreira. Ela olha o contexto do usuário e suas metas para traçar um plano com o que usuária já faz no dia a dia para alcançá-las de forma orgânica. Os outros se concentram no código em si, e não em toda a engenharia e práticas que a luzia é capaz de observar dentro da utilização do claude code do usuário.
 
-**o trabalho mais próximo, e por que ele não chega lá:** **Pear**, escolhido pela autora e mantido após a inclusão de Vibe Check, em 28/10/2026: “Manter Pear como o mais próximo”. [Justificativa autoral final ainda pendente; a interpretação inicial sobre acionamento foi corrigida, e prática ativa não foi estabelecida como distinção frente ao conjunto.]
+**o trabalho mais próximo, e por que ele não chega lá:** **Pear.** O Pear é o mais próximo porque ele também trabalha em cima do que está sendo desenvolvido na sessão com agente de IA, mas ele não olha para o histórico  e nem meta de carreira do usuário de forma personalizada.
 
 ## 7 · tentei derrubar
 
@@ -306,12 +306,7 @@ O subagente `cmp_axes_blind_six` recebeu apenas descrições e fontes dos seis t
 
 ## 8 · resumo, sem IA
 
-**Versão de trabalho com redação assistida, solicitada pela autora em 28/10/2026.** Pedido: “escreva isso com base no que eu já falei e nas novas descobertas e estrategias”. As quatro linhas abaixo não estão identificadas como cumprimento da redação sem IA exigida pelo título/guia.
-
-Pear, Socratiskill, Decodie e Vibe Check já oferecem ensino, prática ou registros de aprendizagem ligados ao código.  
-O Mentor propõe exercícios, revisões e questionamentos curtos em projetos com IA agêntica, com devolutivas visuais.  
-Busca ampliar o domínio sobre as produções com IA e desenvolver habilidades úteis à carreira.  
-A metodologia precisa de refinamento; o diferencial e os benefícios de aprendizagem ainda não foram demonstrados.
+Os competitores já lêm a sessão e conseguem ensinar sobre o que o código gerado pelo agente está fazendo, mas eles não funcionam como um mentor de carreira e não tem o mesmo caso de uso principal da luzia. A minha proposta é de um mentor observador que ajude o usuário a enxergar sua carreira evoluindo mesmo trabalhando 100% das tarefas com o claude code. Falta validar que a proposta se valida com a aplicação da luzia na rotina de um profissional técnico que utilize claude code marjoritariamente.
 
 **Explicação a colega:** ainda não relatada para esta versão do CMP; não presumir que ocorreu com base na explicação anterior do BRW.
 
